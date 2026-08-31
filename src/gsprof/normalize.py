@@ -1,0 +1,217 @@
+"""Adapters from this survey's frozen native artifacts to GSProf schemas."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Callable
+
+from .schema import MATCHED_FIELDS, PROFILE_FIELDS, SCHEMA_VERSION, read_csv, write_csv
+
+
+def _resolution(width: object, height: object) -> str:
+    return f"{int(float(str(width)))}x{int(float(str(height)))}"
+
+
+def _portable_path(path: Path) -> str:
+    parts = path.parts
+    if "experiments" in parts:
+        index = parts.index("experiments")
+        return Path(*parts[index:]).as_posix()
+    return path.as_posix()
+
+
+def _value(row: dict[str, str], key: str) -> str:
+    value = row.get(key, "")
+    return "" if str(value).strip().lower() in {"unavailable", "n/a", "na"} else value
+
+
+def workload_3090(path: Path) -> list[dict[str, object]]:
+    _, native = read_csv(path)
+    rows: list[dict[str, object]] = []
+    for row in native:
+        run_id = row["run_id"]
+        view_id = int(float(row["view_id"]))
+        rows.append({
+            "schema_version": SCHEMA_VERSION,
+            "record_id": f"workload3090:{run_id}:view{view_id}",
+            "method": "Graphdeco instrumented reference",
+            "evidence_type": "survey-reproduced",
+            "dataset": "Mip-NeRF 360 / Tanks and Temples / Deep Blending",
+            "scene": row["scene"],
+            "view_id": view_id,
+            "condition_id": run_id,
+            "resolution": _resolution(row["width"], row["height"]),
+            "platform": "RTX 3090; PyTorch 2.6.0+cu118; driver 550.54.14",
+            "source_commit": "d795607a0495056046a802e4f89f9f9caba67fe9",
+            "checkpoint": _value(row, "iteration"),
+            "tile_width": _value(row, "tile_x"),
+            "tile_height": _value(row, "tile_y"),
+            "timing_scope": "instrumented forward; CUDA-event stage medians and end-to-end GPU median",
+            "stage_timing_scope": "internal CUDA-event stage timers in the instrumented reference renderer",
+            "warmup_count": _value(row, "warmup_count"),
+            "repeat_count": _value(row, "repeat_count"),
+            "model_file_bytes": _value(row, "model_file_bytes"),
+            "n_resident": _value(row, "n_resident"),
+            "n_frustum": _value(row, "n_frustum"),
+            "n_nearpass": _value(row, "n_nearpass"),
+            "n_active": _value(row, "n_active"),
+            "n_pair": _value(row, "n_pair"),
+            "n_candidate": _value(row, "n_candidate"),
+            "n_eval": _value(row, "n_eval"),
+            "n_blend": _value(row, "n_blend"),
+            "tile_count": _value(row, "tile_count"),
+            "nonempty_tile_count": _value(row, "nonempty_tile_count"),
+            "tile_list_p50": _value(row, "tile_list_p50"),
+            "tile_list_p95": _value(row, "tile_list_p95"),
+            "tile_list_max": _value(row, "tile_list_max"),
+            "preprocess_ms": _value(row, "preprocess_ms_median"),
+            "association_ms": _value(row, "pair_pipeline_ms_median"),
+            "sort_ms": _value(row, "sort_ms_median"),
+            "raster_ms": _value(row, "raster_ms_median"),
+            "e2e_ms": _value(row, "e2e_gpu_ms_median"),
+            "preprocess_p95_ms": _value(row, "preprocess_ms_p95"),
+            "association_p95_ms": "",
+            "sort_p95_ms": _value(row, "sort_ms_p95"),
+            "raster_p95_ms": _value(row, "raster_ms_p95"),
+            "e2e_p95_ms": _value(row, "e2e_gpu_ms_p95"),
+            "peak_allocated_bytes": _value(row, "peak_vram_allocated_bytes"),
+            "peak_reserved_bytes": _value(row, "peak_vram_reserved_bytes"),
+            "psnr": _value(row, "psnr"),
+            "ssim": _value(row, "ssim"),
+            "lpips": _value(row, "lpips"),
+            "source_locator": f"{_portable_path(path)}::{run_id}/view={view_id}",
+            "notes": "count-enabled and normal renders passed the project output/radii equivalence gate",
+        })
+    return rows
+
+
+def same_input_backends(path: Path) -> list[dict[str, object]]:
+    _, native = read_csv(path)
+    rows: list[dict[str, object]] = []
+    for row in native:
+        backend = row["backend"]
+        view_id = int(float(row["view"]))
+        rows.append({
+            "schema_version": SCHEMA_VERSION,
+            "record_id": f"sameinput:{backend}:view{view_id}",
+            "method": backend,
+            "evidence_type": "survey-reproduced",
+            "dataset": "Tanks and Temples",
+            "scene": "Truck",
+            "view_id": view_id,
+            "condition_id": f"Truck-30K-800x446-{backend}",
+            "resolution": "800x446",
+            "platform": "RTX 3090 GPU 0; fixed same-input renderer protocol",
+            "source_commit": "see backend manifest",
+            "timing_scope": "complete forward CUDA event; NCU stage replay kept separate",
+            "stage_timing_scope": "NCU replayed kernel-time classification; not substituted for forward latency",
+            "warmup_count": 5,
+            "repeat_count": 30,
+            "n_active": _value(row, "n_active"),
+            "n_pair": _value(row, "n_pair"),
+            "preprocess_ms": _value(row, "preprocess_binning_ms"),
+            "sort_ms": _value(row, "sorting_ms"),
+            "raster_ms": _value(row, "rasterization_ms"),
+            "e2e_ms": _value(row, "forward_ms"),
+            "e2e_p95_ms": _value(row, "forward_p95_ms"),
+            "ncu_kernel_sum_ms": _value(row, "ncu_kernel_sum_ms"),
+            "kernel_count": _value(row, "kernel_count"),
+            "dram_read_bytes": _value(row, "dram_read_bytes"),
+            "dram_write_bytes": _value(row, "dram_write_bytes"),
+            "dram_total_bytes": _value(row, "dram_total_bytes"),
+            "l2_bytes": _value(row, "l2_bytes"),
+            "peak_allocated_bytes": _value(row, "peak_allocated_bytes"),
+            "peak_reserved_bytes": _value(row, "peak_reserved_bytes"),
+            "psnr": _value(row, "psnr"),
+            "ssim": _value(row, "ssim"),
+            "lpips": _value(row, "lpips"),
+            "source_locator": f"{_portable_path(path)}::{backend}/view={view_id}",
+            "notes": "fixed PLY and camera workload; renderer realization, not full-method ranking",
+        })
+    return rows
+
+
+def localgs_matched(path: Path) -> list[dict[str, object]]:
+    _, native = read_csv(path)
+    rows: list[dict[str, object]] = []
+    for index, row in enumerate(native, start=2):
+        view_id = int(float(row["view_id"]))
+        rows.append({
+            "schema_version": SCHEMA_VERSION,
+            "record_id": f"localgs:{row['scene']}:view{view_id}",
+            "work": "Local-GS",
+            "evidence_type": "survey-reproduced",
+            "workload_type": "association/list/sorting",
+            "workload_counter": "materialized Gaussian--tile associations (N_pair)",
+            "condition_id": f"LocalGS-{row['scene']}-view{view_id:02d}",
+            "dataset": "Mip-NeRF 360 / Tanks and Temples / Deep Blending",
+            "scene": row["scene"],
+            "resolution": _resolution(row["width"], row["height"]),
+            "baseline": "same-tree 3DGS call sites (bracketed)",
+            "optimized": "Local-GS call sites",
+            "w_base": row["n_pair_baseline"],
+            "w_opt": row["n_pair_localgs"],
+            "t_base": row["external_gpu_ms_median_baseline_bracket"],
+            "t_opt": row["external_gpu_ms_median_opt"],
+            "timing_unit": "ms/complete-forward call (CUDA events)",
+            "platform": "RTX 3090; official commit cc141d1ab32c3aafe436b0ae312a4819d0e3601b",
+            "source_locator": f"{_portable_path(path)}::row={index}",
+            "matched_boundary": "same source tree, checkpoint, view and complete-forward boundary; baseline-pre/post geometric bracket",
+            "delta_psnr_db_opt_minus_base": row["delta_psnr_db"],
+            "delta_ssim_opt_minus_base": row["delta_ssim"],
+        })
+    return rows
+
+
+def runtime_synthesis(path: Path) -> list[dict[str, object]]:
+    _, native = read_csv(path)
+    rows: list[dict[str, object]] = []
+    for index, row in enumerate(native, start=2):
+        evidence = row["evidence_type"]
+        if evidence == "survey-reproduced":
+            normalized_evidence = evidence
+        elif evidence == "paper-reported":
+            normalized_evidence = evidence
+        else:
+            normalized_evidence = "imported"
+        rows.append({
+            "schema_version": SCHEMA_VERSION,
+            "record_id": f"runtime:{row['work']}:{row['condition_id']}",
+            "work": row["work"],
+            "evidence_type": normalized_evidence,
+            "workload_type": row["workload_type"],
+            "workload_counter": row["workload_counter"],
+            "condition_id": row["condition_id"],
+            "dataset": row["dataset"],
+            "scene": row["scene"],
+            "resolution": row["resolution"],
+            "baseline": row["baseline"],
+            "optimized": row["optimized"],
+            "w_base": row["w_base"],
+            "w_opt": row["w_opt"],
+            "t_base": row["t_base"],
+            "t_opt": row["t_opt"],
+            "timing_unit": row["timing_unit"],
+            "platform": row["platform"],
+            "source_locator": row["source_locator"],
+            "matched_boundary": row["matched_boundary"],
+            "delta_psnr_db_opt_minus_base": row.get("delta_psnr_db_opt_minus_base", ""),
+            "delta_ssim_opt_minus_base": row.get("delta_ssim_opt_minus_base", ""),
+            "delta_lpips_opt_minus_base": row.get("delta_lpips_opt_minus_base", ""),
+        })
+    return rows
+
+
+NORMALIZERS: dict[str, tuple[str, Callable[[Path], list[dict[str, object]]]]] = {
+    "workload-3090": ("profile", workload_3090),
+    "same-input-backends": ("profile", same_input_backends),
+    "localgs-matched": ("matched", localgs_matched),
+    "runtime-synthesis": ("matched", runtime_synthesis),
+}
+
+
+def normalize_file(kind: str, input_path: Path, output_path: Path) -> tuple[str, int]:
+    schema, function = NORMALIZERS[kind]
+    rows = function(input_path)
+    write_csv(output_path, PROFILE_FIELDS if schema == "profile" else MATCHED_FIELDS, rows)
+    return schema, len(rows)

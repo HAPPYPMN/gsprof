@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gsprof"
+version = "0.1.0"
+description = "Evidence-aware profiling interchange and synthesis tools for 3D Gaussian Splatting"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "3DGS Survey Authors"}]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/HAPPYPMN/gsprof"
+Issues = "https://github.com/HAPPYPMN/gsprof/issues"
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+gsprof = "gsprof.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gsprof = ["data/*.csv"]

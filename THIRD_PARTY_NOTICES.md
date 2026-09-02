@@ -1,13 +1,10 @@
-# Third-party boundary
+# Third-party software and data
 
-This directory does not redistribute third-party 3DGS source repositories,
-trained checkpoints, datasets, CUDA toolkits, or Nsight Compute.
+GSProf interoperates with measurements from Graphdeco 3DGS, gsplat, FlashGS,
+StopThePop, Speedy-Splat, Local-GS, and other research implementations. Their
+source code, datasets, trained checkpoints, CUDA toolkits, and profiling tools
+are distributed by their respective authors under their own terms.
 
-The existing project artifacts reference Graphdeco 3DGS, gsplat, FlashGS,
-StopThePop, Speedy-Splat, Local-GS, and other research implementations. Each
-upstream project and dataset remains governed by its own license and usage
-terms. Before a public release, the authors must review every copied patch,
-adapter fragment, model, camera file, and image independently.
-
-Matplotlib is an optional runtime dependency for plotting and is not vendored.
-
+This repository contains the GSProf schemas, conversion code, aggregation,
+documentation, tests, and adapter examples. Upstream software and data should
+be obtained from their original distribution sites.

@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from gsprof.normalize import same_input_backends
+from gsprof.normalize import same_input_backends, workload_3090
 
 
 class NormalizerTests(unittest.TestCase):
@@ -36,8 +36,31 @@ class NormalizerTests(unittest.TestCase):
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0]["n_pair"], "")
             self.assertEqual(rows[0]["dram_total_bytes"], "150")
+            self.assertEqual(rows[0]["projection_ms"], "0.2")
+            self.assertEqual(rows[0]["sorting_ms"], "0.1")
+            self.assertEqual(rows[0]["blending_ms"], "1.0")
+            self.assertEqual(rows[0]["backward_ms"], "")
+
+    def test_workload_maps_native_operations_to_canonical_stages(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "native.csv"
+            row = {
+                "run_id": "run", "view_id": 0, "scene": "scene",
+                "width": 800, "height": 600, "preprocess_ms_median": 1.0,
+                "pair_scan_ms_median": 2.0, "pair_materialize_ms_median": 3.0,
+                "sort_ms_median": 4.0, "range_ms_median": 5.0,
+                "raster_ms_median": 6.0, "e2e_gpu_ms_median": 21.0,
+            }
+            with path.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=list(row))
+                writer.writeheader()
+                writer.writerow(row)
+            rows = workload_3090(path)
+            self.assertEqual(rows[0]["projection_ms"], "6.0")
+            self.assertEqual(rows[0]["sorting_ms"], "9.0")
+            self.assertEqual(rows[0]["blending_ms"], "6.0")
+            self.assertEqual(rows[0]["backward_ms"], "")
 
 
 if __name__ == "__main__":
     unittest.main()
-

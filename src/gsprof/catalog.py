@@ -1,4 +1,4 @@
-"""Inventory validation for profiling pipelines and frozen artifacts."""
+"""Inventory checks for profiling inputs and conversion entry points."""
 
 from __future__ import annotations
 
@@ -23,8 +23,8 @@ def inspect_catalog(catalog_path: Path, repo_root: Path) -> dict[str, object]:
                 checked.append({"field": field, "path": relative, "exists": path.exists()})
         results.append({
             "pipeline_id": row["pipeline_id"],
-            "stage": row["stage"],
-            "evidence_type": row["evidence_type"],
+            "action": row["action"],
+            "source_type": row["source_type"],
             "status": row["status"],
             "all_paths_exist": all(item["exists"] for item in checked),
             "paths": checked,
@@ -44,4 +44,3 @@ def write_catalog_report(report: dict[str, object], path: Path) -> None:
     with path.open("w", encoding="utf-8", newline="\n") as stream:
         json.dump(report, stream, indent=2, ensure_ascii=False, sort_keys=True)
         stream.write("\n")
-

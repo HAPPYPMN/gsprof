@@ -1,57 +1,68 @@
-# GSProf：3DGS Profiling 统一接口原型
+# GSProf：3DGS 工作负载 Profiling 接口
 
-GSProf 将当前综述项目中分散的 profiling 整理为一个适合开源的小工具。
-它不负责在单一 Python 环境里强行安装所有 3DGS 仓库，而是统一后端实验完成
-之后的记录、校验、聚合和绘图。
+GSProf 是一个轻量的 3D Gaussian Splatting profiling 数据交换与分析工具。
+它将不同后端产生的记录转换为两类可移植 CSV：
 
-工具提供两种明确的数据契约：
+- `profile`：逐视角物理工作量、规范阶段时间、端到端时间、数据流量、
+  显存占用和质量；
+- `matched`：在相同输入与计时范围下配对的 baseline/optimized 工作量和
+  执行时间。
 
-- `profile`：逐视角记录驻留/活跃高斯、`N_pair`、`N_eval`、阶段时间、
-  端到端时间、显存、DRAM/L2 流量和质量；
-- `matched`：记录严格匹配的基线与优化配置，包括 `W_base/W_opt` 和
-  `T_base/T_opt` 所需的原始量及比较边界。
+核心包只依赖 Python 标准库。
 
-核心功能只依赖 Python 标准库，绘图功能可选依赖 Matplotlib。
+## 工作负载与阶段定义
 
-## 独立仓库自检
+GSProf 统一使用四个阶段：
 
-```powershell
-python -m pip install -e ".[plot]"
+1. **Projection（投影）**：将活跃 Gaussian 投影到屏幕空间，并生成
+   Gaussian--tile association；
+2. **Sorting（排序）**：对 association 排序并形成图块消费的区间；
+3. **Blending（混合）**：执行逐像素 Gaussian 求值和 alpha compositing；
+4. **Backward（反向传播）**：在训练或在线优化中传播并聚合梯度。
+
+`Forward` 表示完整的 Projection--Sorting--Blending 路径。Association
+generation 是 Projection 内的操作；list/task organization 是实现机制，
+不是额外阶段。
+
+工作负载计数包括 `N_resident`、`N_active`、`N_pair`、`N_candidate`、
+`N_eval` 和 `N_blend`。不可用指标保持为空，不以零替代。
+
+## 安装与测试
+
+```bash
+python -m pip install -e .
 python -m unittest discover -s tests -v
 gsprof --help
 ```
 
-公开仓库只包含接口、校验、转换、聚合、绘图、适配器契约和测试，不直接再分发
-第三方仓库、数据集、训练模型或综述项目的完整冻结证据包。
+常用命令：
 
-## 配合论文冻结数据验收
+```bash
+gsprof normalize --kind workload-3090 --input INPUT.csv --output profiles.csv
+gsprof normalize --kind same-input-backends --input INPUT.csv --output profiles.csv
+gsprof normalize --kind localgs-matched --input INPUT.csv --output matched.csv
+gsprof normalize --kind runtime-synthesis --input INPUT.csv --output matched.csv
+gsprof validate --schema auto matched.csv
+gsprof aggregate --input matched.csv --output aggregate.csv
+gsprof catalog --repo-root PATH_TO_SURVEY_ARTIFACTS
+```
 
-当本仓库位于对应综述 artifact tree 的 `open_source/gsprof` 位置时，可运行：
+## 重建论文记录
+
+当 GSProf 位于论文 artifact tree 的 `open_source/gsprof` 目录时，运行：
 
 ```powershell
-Set-Location open_source/gsprof
 $env:PYTHONPATH = "src"
 python -m gsprof demo --repo-root ../.. --output-dir build/demo
 ```
 
-该命令会汇入：
+该命令生成 340 条 profile 记录、98 条 matched condition、5 条聚合结果和
+输入路径报告。每条记录保留来源类型与定位信息；matched 记录同时保留输入、
+baseline、optimized 配置和计时范围。
 
-- RTX 3090 的 320 条统一工作负载记录；
-- Graphdeco、gsplat、FlashGS、StopThePop 和 Speedy-Splat 的 20 条同输入
-  逐视角记录；
-- FlashGS、HiGS、Local-GS、gsplat 和 CLM 的 98 条 matched condition；
-- 5 个聚合点和一组 PDF/SVG/PNG 图。
+仓库地址：<https://github.com/HAPPYPMN/gsprof>。
 
-这里的“汇入”不等于把论文汇报数据改称为本文复现。每条记录都保留
-`paper-reported`、`survey-reproduced` 或 `imported` 标记、来源位置和计时边界。
+## 许可证
 
-## 作为论文开源贡献的合理定位
-
-建议将 GSProf 描述为“可追溯的 3DGS workload/runtime profiling interchange
-and synthesis toolkit”，而不是完整 benchmark suite。前者目前已经有真实数据、
-多后端适配经验和端到端验收支撑；后者仍需要解决数据集/模型分发许可、统一安装、
-更多 GPU 和训练/反向路径覆盖等问题。
-
-公开发布前仍需作者选择许可证并检查第三方代码与数据许可，详见
-[LICENSE_PENDING.md](LICENSE_PENDING.md) 和
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+GSProf 采用 [MIT License](LICENSE)。第三方软件和数据仍遵循各自的许可证与
+分发条款。

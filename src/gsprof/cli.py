@@ -10,7 +10,6 @@ from pathlib import Path
 from .aggregate import aggregate_file
 from .catalog import inspect_catalog, write_catalog_report
 from .normalize import NORMALIZERS, normalize_file
-from .plotting import plot_matched
 from .schema import MATCHED_FIELDS, PROFILE_FIELDS, validate_file, write_csv
 
 
@@ -47,10 +46,6 @@ def command_demo(args: argparse.Namespace) -> int:
     write_csv(matched_path, MATCHED_FIELDS, matched_rows)
     aggregate_path = output / "matched_aggregate.csv"
     aggregate_file(matched_path, aggregate_path)
-    figure_outputs = []
-    if not args.no_plot:
-        figure_outputs = [str(path) for path in plot_matched(aggregate_path, output / "figures" / "runtime_matched")]
-
     catalog = args.catalog if args.catalog else DEFAULT_CATALOG
     catalog_report = inspect_catalog(catalog.resolve(), repo)
     write_catalog_report(catalog_report, output / "catalog_report.json")
@@ -63,14 +58,13 @@ def command_demo(args: argparse.Namespace) -> int:
         "profile_valid": profile_report.ok,
         "matched_valid": matched_report.ok,
         "catalog_paths_exist": catalog_report["all_paths_exist"],
-        "figures": figure_outputs,
     }
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0 if profile_report.ok and matched_report.ok and catalog_report["all_paths_exist"] else 2
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="gsprof", description="Evidence-aware 3DGS profiling interchange and synthesis")
+    parser = argparse.ArgumentParser(prog="gsprof", description="3DGS workload profiling interchange and matched-runtime analysis")
     sub = parser.add_subparsers(dest="command", required=True)
 
     validate = sub.add_parser("validate", help="validate a canonical GSProf CSV")
@@ -86,10 +80,6 @@ def build_parser() -> argparse.ArgumentParser:
     aggregate.add_argument("--input", type=Path, required=True)
     aggregate.add_argument("--output", type=Path, required=True)
 
-    plot = sub.add_parser("plot-matched", help="draw the compact matched-baseline synthesis")
-    plot.add_argument("--input", type=Path, required=True)
-    plot.add_argument("--output-prefix", type=Path, required=True)
-
     catalog = sub.add_parser("catalog", help="check the profiling pipeline inventory")
     catalog.add_argument("--repo-root", type=Path, default=Path.cwd())
     catalog.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG)
@@ -99,7 +89,6 @@ def build_parser() -> argparse.ArgumentParser:
     demo.add_argument("--repo-root", type=Path, default=Path.cwd())
     demo.add_argument("--output-dir", type=Path, required=True)
     demo.add_argument("--catalog", type=Path)
-    demo.add_argument("--no-plot", action="store_true")
     return parser
 
 
@@ -121,10 +110,6 @@ def main(argv: list[str] | None = None) -> None:
                 rows = aggregate_file(args.input, args.output)
                 print(json.dumps({"rows": rows, "output": str(args.output)}, indent=2))
                 code = 0
-        elif args.command == "plot-matched":
-            outputs = plot_matched(args.input, args.output_prefix)
-            print(json.dumps({"outputs": [str(path) for path in outputs]}, indent=2))
-            code = 0
         elif args.command == "catalog":
             report = inspect_catalog(args.catalog.resolve(), args.repo_root.resolve())
             if args.output:

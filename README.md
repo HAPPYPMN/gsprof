@@ -1,95 +1,93 @@
 # GSProf
 
-GSProf is a small, evidence-aware interchange and synthesis tool for profiling
-3D Gaussian Splatting systems. It turns backend-specific measurements into two
-explicit CSV contracts:
+GSProf is a lightweight interchange and analysis toolkit for profiling 3D
+Gaussian Splatting systems. It converts backend-specific measurements into two
+portable CSV contracts:
 
-- `profile`: per-view physical work, stage timing, end-to-end timing, traffic,
-  memory, and quality;
-- `matched`: a matched baseline/optimized pair with `W_base`, `W_opt`, `T_base`,
-  and `T_opt`.
+- `profile`: per-view physical work, canonical stage timing, end-to-end timing,
+  data traffic, memory use, and quality;
+- `matched`: paired baseline and optimized records with their workload and
+  execution-time measurements.
 
-The core package uses only the Python standard library. Matplotlib is optional
-and is used only for the compact matched-baseline figure.
+The package uses only the Python standard library.
 
-## Why this boundary
+## Workload and stage model
 
-3DGS repositories use incompatible CUDA extensions, PyTorch versions, timing
-boundaries, and native counters. A reliable open-source contribution should not
-pretend that one environment can install every backend. GSProf therefore
-separates:
+GSProf follows four canonical execution stages:
 
-1. **capture adapters**, which run inside each repository's own environment;
-2. **canonical records**, which preserve missing values and evidence level;
-3. **validation and synthesis**, which run in one lightweight environment.
+1. **Projection** transforms active Gaussians into screen space and emits
+   Gaussian--tile associations.
+2. **Sorting** orders the associations and forms the ranges consumed by tiles.
+3. **Blending** evaluates Gaussian contributions at pixels and performs alpha
+   compositing.
+4. **Backward** propagates and accumulates gradients when training or online
+   optimization is enabled.
 
-Paper-reported records and survey-reproduced records may appear in the same
-synthesis only when their evidence labels and matched boundaries remain visible.
-They are never silently pooled as one experiment.
+`Forward` denotes the complete Projection--Sorting--Blending path. Association
+generation is an operation within Projection, while list or task organization
+is an implementation mechanism rather than an additional stage.
 
-## Standalone quick start
+The workload counters connect scene state to these stages:
+`N_resident`, `N_active`, `N_pair`, `N_candidate`, `N_eval`, and `N_blend`.
+Unavailable measurements remain empty instead of being encoded as zero.
 
-```powershell
-python -m pip install -e ".[plot]"
+## Installation and tests
+
+```bash
+python -m pip install -e .
 python -m unittest discover -s tests -v
 gsprof --help
 ```
 
-The standalone repository contains the schema, validators, normalizers,
-aggregator, plotting code, adapter contract, and tests. It deliberately does
-not redistribute third-party repositories, datasets, trained checkpoints, or
-the survey's full frozen evidence package.
+The command-line interface provides schema validation, normalization,
+matched-condition aggregation, and catalog checks:
 
-## Rebuild with the survey artifact tree
-
-When GSProf is checked out at `open_source/gsprof` inside the corresponding
-survey artifact tree, run:
-
-```powershell
-$env:PYTHONPATH = "src"
-python -m gsprof demo --repo-root ../.. --output-dir build/demo
-```
-
-The demo reads the frozen project artifacts and produces:
-
-- `profiles.csv`: the 3090 workload characterization plus the five-backend
-  same-input experiment;
-- `matched_conditions.csv`: condition-level runtime synthesis;
-- `matched_aggregate.csv`: geometric means, IQRs, full ranges, and
-  `speedup/workload-reduction` residuals;
-- `figures/runtime_matched.{pdf,svg,png}`;
-- `catalog_report.json`: a path-level inventory check.
-
-## Common commands
-
-```powershell
+```bash
 gsprof normalize --kind workload-3090 --input INPUT.csv --output profiles.csv
 gsprof normalize --kind same-input-backends --input INPUT.csv --output profiles.csv
 gsprof normalize --kind localgs-matched --input INPUT.csv --output matched.csv
 gsprof normalize --kind runtime-synthesis --input INPUT.csv --output matched.csv
 gsprof validate --schema auto matched.csv
 gsprof aggregate --input matched.csv --output aggregate.csv
-gsprof plot-matched --input aggregate.csv --output-prefix figures/runtime
-gsprof catalog --repo-root ../..
+gsprof catalog --repo-root PATH_TO_SURVEY_ARTIFACTS
 ```
+
+## Rebuild the survey records
+
+When GSProf is located at `open_source/gsprof` inside the accompanying survey
+artifact tree, run:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m gsprof demo --repo-root ../.. --output-dir build/demo
+```
+
+The command produces:
+
+- `profiles.csv`: 320 controlled workload records and 20 same-input backend
+  records;
+- `matched_conditions.csv`: 98 matched runtime conditions;
+- `matched_aggregate.csv`: five condition-level summaries;
+- `catalog_report.json`: availability of the registered inputs and entry points.
+
+Each record carries its source type and locator. Matched records also preserve
+the baseline, optimized configuration, input condition, and timing scope.
 
 ## Repository layout
 
 ```text
 gsprof/
-├── docs/                   schemas, architecture, and migration map
-├── examples/               adapter and repository rebuild examples
-├── src/gsprof/             dependency-light CLI, library, and data catalog
+├── docs/                   stage model, schemas, and adapter contract
+├── examples/               adapter and artifact-rebuild examples
+├── src/gsprof/             CLI, schemas, normalizers, and aggregation
 ├── tests/                  deterministic unit tests
-├── LICENSE_PENDING.md      release blocker, deliberately not a license
-└── THIRD_PARTY_NOTICES.md  third-party boundary
+├── LICENSE                 software license
+└── THIRD_PARTY_NOTICES.md  upstream software and data boundary
 ```
 
-## Current open-source readiness
+GSProf is available at <https://github.com/HAPPYPMN/gsprof>.
 
-The normalization, validation, aggregation, catalog, plotting, and adapter
-bundle interfaces are runnable. Backend deployment still requires the original
-repositories, their pinned commits, trained checkpoints, datasets, and CUDA
-environments. Those large or third-party assets are not copied into this
-directory. See [docs/MIGRATION_MAP.md](docs/MIGRATION_MAP.md) for the exact
-mapping and [LICENSE_PENDING.md](LICENSE_PENDING.md) before public release.
+## License
+
+GSProf is released under the [MIT License](LICENSE). Third-party software and
+data retain their original licenses and distribution terms.

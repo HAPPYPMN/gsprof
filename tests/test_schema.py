@@ -9,6 +9,16 @@ from gsprof.schema import MATCHED_FIELDS, PROFILE_FIELDS, SCHEMA_VERSION, valida
 
 
 class SchemaTests(unittest.TestCase):
+    def test_profile_schema_uses_four_canonical_stages(self) -> None:
+        for field in (
+            "projection_ms", "sorting_ms", "blending_ms", "backward_ms",
+            "projection_p95_ms", "sorting_p95_ms", "blending_p95_ms",
+            "backward_p95_ms",
+        ):
+            self.assertIn(field, PROFILE_FIELDS)
+        for field in ("preprocess_ms", "association_ms", "sort_ms", "raster_ms"):
+            self.assertNotIn(field, PROFILE_FIELDS)
+
     def test_profile_accepts_missing_optional_metrics(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "profile.csv"
@@ -40,7 +50,7 @@ class SchemaTests(unittest.TestCase):
                 "record_id": "work:c0",
                 "work": "work",
                 "evidence_type": "paper-reported",
-                "workload_type": "association/list/sorting",
+                "workload_type": "Projection association generation and Sorting list work",
                 "workload_counter": "N_pair",
                 "condition_id": "c0",
                 "dataset": "dataset",
@@ -71,7 +81,7 @@ class SchemaTests(unittest.TestCase):
                     "schema_version": SCHEMA_VERSION,
                     "record_id": f"work:c{index}", "work": "work",
                     "evidence_type": "survey-reproduced",
-                    "workload_type": "association/list/sorting", "workload_counter": "N_pair",
+                    "workload_type": "Projection association generation and Sorting list work", "workload_counter": "N_pair",
                     "condition_id": f"c{index}", "dataset": "dataset", "scene": "scene",
                     "resolution": "800x600", "baseline": "base", "optimized": "opt",
                     "w_base": w_base, "w_opt": 1, "t_base": t_base, "t_opt": 1,
@@ -90,4 +100,3 @@ class SchemaTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

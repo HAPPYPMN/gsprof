@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
 
-SCHEMA_VERSION = "1.0"
+SCHEMA_VERSION = "2.0"
 MISSING_TOKENS = {"", "unavailable", "n/a", "na", "none", "null", "-"}
 EVIDENCE_TYPES = {"survey-reproduced", "paper-reported", "imported"}
 
@@ -21,9 +21,9 @@ PROFILE_FIELDS = [
     "model_file_bytes", "n_resident", "n_frustum", "n_nearpass",
     "n_active", "n_pair", "n_candidate", "n_eval", "n_blend",
     "tile_count", "nonempty_tile_count", "tile_list_p50", "tile_list_p95",
-    "tile_list_max", "preprocess_ms", "association_ms", "sort_ms",
-    "raster_ms", "e2e_ms", "preprocess_p95_ms", "association_p95_ms",
-    "sort_p95_ms", "raster_p95_ms", "e2e_p95_ms", "ncu_kernel_sum_ms",
+    "tile_list_max", "projection_ms", "sorting_ms", "blending_ms",
+    "backward_ms", "e2e_ms", "projection_p95_ms", "sorting_p95_ms",
+    "blending_p95_ms", "backward_p95_ms", "e2e_p95_ms", "ncu_kernel_sum_ms",
     "kernel_count", "dram_read_bytes", "dram_write_bytes", "dram_total_bytes",
     "l2_bytes", "peak_allocated_bytes", "peak_reserved_bytes", "psnr",
     "ssim", "lpips", "source_locator", "notes",
@@ -43,9 +43,9 @@ PROFILE_NUMERIC_FIELDS = {
     "model_file_bytes", "n_resident", "n_frustum", "n_nearpass", "n_active",
     "n_pair", "n_candidate", "n_eval", "n_blend", "tile_count",
     "nonempty_tile_count", "tile_list_p50", "tile_list_p95", "tile_list_max",
-    "preprocess_ms", "association_ms", "sort_ms", "raster_ms", "e2e_ms",
-    "preprocess_p95_ms", "association_p95_ms", "sort_p95_ms",
-    "raster_p95_ms", "e2e_p95_ms", "ncu_kernel_sum_ms", "kernel_count",
+    "projection_ms", "sorting_ms", "blending_ms", "backward_ms", "e2e_ms",
+    "projection_p95_ms", "sorting_p95_ms", "blending_p95_ms",
+    "backward_p95_ms", "e2e_p95_ms", "ncu_kernel_sum_ms", "kernel_count",
     "dram_read_bytes", "dram_write_bytes", "dram_total_bytes", "l2_bytes",
     "peak_allocated_bytes", "peak_reserved_bytes", "psnr", "ssim", "lpips",
 }

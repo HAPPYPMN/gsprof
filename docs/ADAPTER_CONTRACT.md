@@ -1,7 +1,6 @@
 # Capture adapter contract
 
-A backend adapter runs inside the backend's native environment and emits a
-directory containing:
+A backend adapter runs inside its native environment and emits:
 
 ```text
 run-id/
@@ -9,34 +8,33 @@ run-id/
 └── profile_records.csv
 ```
 
-Use `gsprof.adapter.write_profile_bundle` after measurements have completed.
-The writer adds a schema version, hashes the CSV, records the row count, and
-rejects invalid records.
+Use `gsprof.adapter.write_profile_bundle` after measurement. The writer adds the
+schema version, hashes the CSV, records the row count, and validates every row.
 
-## Required manifest content
+## Manifest fields
 
-The helper permits arbitrary fields, but a publishable adapter should record:
+A complete manifest records:
 
 - repository URL and commit;
-- extension/submodule commit where applicable;
+- extension or submodule commit where applicable;
 - device name, GPU UUID, driver, CUDA, PyTorch, and Python versions;
-- dataset/model/camera hashes;
-- exact command, warm-up count, repeat count, and timing boundary;
-- native definitions for every workload counter;
-- unavailable counters and the reason they are unavailable.
+- dataset, model, and camera hashes;
+- exact command, warm-up count, repeat count, and timing scope;
+- native definitions for workload counters;
+- unavailable counters and their availability reason.
 
-## Measurement rules
+## Measurement conventions
 
-1. Exclude model and image I/O from a forward timing unless the experiment is
-   explicitly end-to-end and the same boundary is used for the baseline.
+1. Set `timing_scope` to the measured boundary, such as a complete Forward pass
+   or end-to-end application request.
 2. Synchronize CUDA events before reading elapsed time.
-3. Keep NCU replay records separate from unprofiled latency records.
-4. Do not store `0` for unavailable work, traffic, timing, memory, or quality.
-5. Preserve failures and corrected attempts under different run identifiers.
-6. Pair baseline and optimized records only after input, quality, device, and
-   timing-boundary checks pass.
+3. Store NCU replay records separately from normal-run latency records.
+4. Represent unavailable work, traffic, timing, memory, or quality as empty.
+5. Assign a distinct run identifier to each attempt.
+6. Pair baseline and optimized records after matching input, quality, device,
+   and timing scope.
+7. Map native timers to Projection, Sorting, Blending, and Backward in
+   `stage_timing_scope`.
 
-See `examples/adapter_template.py` for a minimal writer. The template does not
-perform CUDA measurement because that logic must remain in the backend's own
-environment and source tree.
-
+See `examples/adapter_template.py` for a minimal writer. CUDA measurement stays
+inside the backend repository and environment.

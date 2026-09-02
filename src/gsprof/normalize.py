@@ -25,6 +25,13 @@ def _value(row: dict[str, str], key: str) -> str:
     return "" if str(value).strip().lower() in {"unavailable", "n/a", "na"} else value
 
 
+def _sum_available(row: dict[str, str], keys: tuple[str, ...]) -> str:
+    values = [_value(row, key) for key in keys]
+    if any(value == "" for value in values):
+        return ""
+    return str(sum(float(value) for value in values))
+
+
 def workload_3090(path: Path) -> list[dict[str, object]]:
     _, native = read_csv(path)
     rows: list[dict[str, object]] = []
@@ -46,8 +53,11 @@ def workload_3090(path: Path) -> list[dict[str, object]]:
             "checkpoint": _value(row, "iteration"),
             "tile_width": _value(row, "tile_x"),
             "tile_height": _value(row, "tile_y"),
-            "timing_scope": "instrumented forward; CUDA-event stage medians and end-to-end GPU median",
-            "stage_timing_scope": "internal CUDA-event stage timers in the instrumented reference renderer",
+            "timing_scope": "instrumented Forward; CUDA-event stage medians and end-to-end GPU median",
+            "stage_timing_scope": (
+                "Projection = preprocess + pair scan + pair materialization; "
+                "Sorting = sort + range identification; Blending = native raster timing"
+            ),
             "warmup_count": _value(row, "warmup_count"),
             "repeat_count": _value(row, "repeat_count"),
             "model_file_bytes": _value(row, "model_file_bytes"),
@@ -64,15 +74,17 @@ def workload_3090(path: Path) -> list[dict[str, object]]:
             "tile_list_p50": _value(row, "tile_list_p50"),
             "tile_list_p95": _value(row, "tile_list_p95"),
             "tile_list_max": _value(row, "tile_list_max"),
-            "preprocess_ms": _value(row, "preprocess_ms_median"),
-            "association_ms": _value(row, "pair_pipeline_ms_median"),
-            "sort_ms": _value(row, "sort_ms_median"),
-            "raster_ms": _value(row, "raster_ms_median"),
+            "projection_ms": _sum_available(row, (
+                "preprocess_ms_median", "pair_scan_ms_median", "pair_materialize_ms_median",
+            )),
+            "sorting_ms": _sum_available(row, ("sort_ms_median", "range_ms_median")),
+            "blending_ms": _value(row, "raster_ms_median"),
+            "backward_ms": "",
             "e2e_ms": _value(row, "e2e_gpu_ms_median"),
-            "preprocess_p95_ms": _value(row, "preprocess_ms_p95"),
-            "association_p95_ms": "",
-            "sort_p95_ms": _value(row, "sort_ms_p95"),
-            "raster_p95_ms": _value(row, "raster_ms_p95"),
+            "projection_p95_ms": "",
+            "sorting_p95_ms": "",
+            "blending_p95_ms": _value(row, "raster_ms_p95"),
+            "backward_p95_ms": "",
             "e2e_p95_ms": _value(row, "e2e_gpu_ms_p95"),
             "peak_allocated_bytes": _value(row, "peak_vram_allocated_bytes"),
             "peak_reserved_bytes": _value(row, "peak_vram_reserved_bytes"),
@@ -80,7 +92,7 @@ def workload_3090(path: Path) -> list[dict[str, object]]:
             "ssim": _value(row, "ssim"),
             "lpips": _value(row, "lpips"),
             "source_locator": f"{_portable_path(path)}::{run_id}/view={view_id}",
-            "notes": "count-enabled and normal renders passed the project output/radii equivalence gate",
+            "notes": "count-enabled and normal renders produced matching outputs and radii",
         })
     return rows
 
@@ -103,15 +115,19 @@ def same_input_backends(path: Path) -> list[dict[str, object]]:
             "resolution": "800x446",
             "platform": "RTX 3090 GPU 0; fixed same-input renderer protocol",
             "source_commit": "see backend manifest",
-            "timing_scope": "complete forward CUDA event; NCU stage replay kept separate",
-            "stage_timing_scope": "NCU replayed kernel-time classification; not substituted for forward latency",
+            "timing_scope": "complete Forward CUDA event; NCU kernel replay reported separately",
+            "stage_timing_scope": (
+                "Projection = backend preprocessing/binning; Sorting = backend sorting; "
+                "Blending = backend rasterization"
+            ),
             "warmup_count": 5,
             "repeat_count": 30,
             "n_active": _value(row, "n_active"),
             "n_pair": _value(row, "n_pair"),
-            "preprocess_ms": _value(row, "preprocess_binning_ms"),
-            "sort_ms": _value(row, "sorting_ms"),
-            "raster_ms": _value(row, "rasterization_ms"),
+            "projection_ms": _value(row, "preprocess_binning_ms"),
+            "sorting_ms": _value(row, "sorting_ms"),
+            "blending_ms": _value(row, "rasterization_ms"),
+            "backward_ms": "",
             "e2e_ms": _value(row, "forward_ms"),
             "e2e_p95_ms": _value(row, "forward_p95_ms"),
             "ncu_kernel_sum_ms": _value(row, "ncu_kernel_sum_ms"),
@@ -126,7 +142,7 @@ def same_input_backends(path: Path) -> list[dict[str, object]]:
             "ssim": _value(row, "ssim"),
             "lpips": _value(row, "lpips"),
             "source_locator": f"{_portable_path(path)}::{backend}/view={view_id}",
-            "notes": "fixed PLY and camera workload; renderer realization, not full-method ranking",
+            "notes": "fixed PLY, camera workload, resolution, and backend-native execution",
         })
     return rows
 
@@ -141,7 +157,7 @@ def localgs_matched(path: Path) -> list[dict[str, object]]:
             "record_id": f"localgs:{row['scene']}:view{view_id}",
             "work": "Local-GS",
             "evidence_type": "survey-reproduced",
-            "workload_type": "association/list/sorting",
+            "workload_type": "Projection association generation and Sorting list work",
             "workload_counter": "materialized Gaussian--tile associations (N_pair)",
             "condition_id": f"LocalGS-{row['scene']}-view{view_id:02d}",
             "dataset": "Mip-NeRF 360 / Tanks and Temples / Deep Blending",

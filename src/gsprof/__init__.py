@@ -1,4 +1,3 @@
-"""GSProf: evidence-aware 3DGS profiling interchange and synthesis."""
+"""GSProf: workload profiling interchange for 3D Gaussian Splatting."""
 
-__version__ = "0.1.0"
-
+__version__ = "0.2.0"

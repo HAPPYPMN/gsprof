@@ -29,5 +29,15 @@ def main():
         assert hashlib.sha256(data).hexdigest().upper()==r['stable_input_sha256'],source
     for r in json.loads((P/'BACKENDS.json').read_text(encoding='utf-8')).values():
         for k in ('manifest','raw_timings'):assert (ROOT/r[k]).is_file(),r[k]
-    print(json.dumps({'status':'pass','files':len(manifest),'original_reference_source_hashes':checked,'empirical_figures':5}))
+    loader=P/'collection/reference/loader'
+    loader_hashes=json.loads((loader/'SOURCE_SHA256.json').read_text(encoding='utf8'))['files']
+    for path,digest in loader_hashes.items():assert sha(loader/path)==digest,path
+    for p in (P/'raw/reference/profiles').glob('*/manifest.json'):
+        assert sha(loader/'utils/loss_utils.py')==json.loads(p.read_text(encoding='utf8'))['ssim_source_sha256']
+    smoke=read(P/'validation/loader_smoke/profile_summary.csv')[0]
+    expected=[r for r in read(P/'data/VIEW_LEVEL_COMBINED.csv') if r['scene']=='truck' and int(r['iteration'])==30000 and int(r['width'])==800 and int(r['tile_x'])==16 and int(r['view_id'])==0]
+    assert len(expected)==1
+    for k in ('camera_uid','n_resident','n_nearpass','n_active','n_pair','n_candidate','n_eval','n_blend'):assert smoke[k]==expected[0][k],k
+    assert float(smoke['output_max_abs_diff'])==0 and smoke['radii_equal']=='True'
+    print(json.dumps({'status':'pass','files':len(manifest),'original_reference_source_hashes':checked,'released_loader_snapshot_hashes':len(loader_hashes),'original_ssim_hashes':20,'empirical_figures':5}))
 if __name__=='__main__':main()

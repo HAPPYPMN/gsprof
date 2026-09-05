@@ -17,8 +17,8 @@ NCU collection used the CUDA 12.1 Nsight Compute executable with the CUDA
 11.8-built renderers. Model/camera acquisition is described in INPUTS.md.
 
 In the Linux examples, `GSPROF` is the absolute path of this checkout;
-`DATA_ROOT` and `MODEL_ROOT` contain the named scenes, and `ARCH` is the
-3DGS-Arch checkout at the pinned commit in INPUTS.md. `WORK` is a new output
+`DATA_ROOT` and `MODEL_ROOT` contain the named scenes, and `LOADER` is
+`$GSPROF/paper/collection/reference/loader` (bundled; no historical checkout). `WORK` is a new output
 directory, never `paper/raw`.
 
 ## Reference counters, stage timers and tile study (Figures 6 and 7)
@@ -30,20 +30,21 @@ For example, after setting the absolute environment variables above:
 
 ```bash
 mkdir -p "$WORK"
+export LOADER="$GSPROF/paper/collection/reference/loader"
 cp -a "$GSPROF/paper/collection/reference/instrumented_tile16" "$WORK/tile16"
 cp -a "$GSPROF/paper/collection/reference/third_party" "$WORK/tile16/third_party"
 (cd "$WORK/tile16" && python setup.py build_ext --build-lib "$WORK/lib16" && python setup.py build_py --build-lib "$WORK/lib16")
 python "$GSPROF/paper/collection/reference/profile_runner.py" \
-  --code-root "$ARCH/Hardaware/Simulator" --source-root "$WORK/tile16" \
+  --code-root "$LOADER" --source-root "$WORK/tile16" \
   --data-root "$DATA_ROOT" --model-root "$MODEL_ROOT" --build-lib "$WORK/lib16" \
-  --ssim-source "$ARCH/Hardaware/Simulator/utils/loss_utils.py" \
+  --ssim-source "$LOADER/utils/loss_utils.py" \
   --scene truck --run-id tile_truck_30k_800_t16 --iteration 30000 \
   --width 800 --height 446 --tile-size 16 --start-view 0 --views 16 \
   --warmup 5 --repeats 30 --out-dir "$WORK/tile_truck_30k_800_t16"
 ```
 
-For an exact SSIM implementation, match `ssim_source_sha256` from the original
-manifest to the loss-utils file supplied with the chosen loader. Forward
+For an exact SSIM implementation, use the bundled loss-utils file, whose bytes match
+`ssim_source_sha256` from the original manifests. Forward
 performance/counters do not depend on SSIM, but quality does. Repeat the
 manifest `argv` parameters for the other conditions, replacing only paths.
 20 reference runs cover the 7K/30K populations and tile8/16/32 conditions;
@@ -142,3 +143,13 @@ No GPU collection applies. Fig4 uses `literature/fig4_sources` and the raw
 build/fig4_aggregate.csv` to reconstruct its 26 points. Fig9 uses the 62-row
 paper-by-evidence matrix; `python paper/scripts/rebuild_evidence_coverage.py
 --check` verifies all denominators. See COVERAGE.md for inclusion and coding.
+
+## Public-loader integration check (v0.4.1)
+
+The bundled collector and loader were smoke-tested on the recorded RTX3090
+environment using Truck30K, view0,800x446,tile16,one warm-up and one repeat.
+validation/loader_smoke/ retains this new check separately; no smoke timing
+replaces a paper measurement. Resident/active/association/traversal/evaluation/
+blend counts match the original view, and the count-enabled/normal output
+difference is zero. This tests loader integration using the existing compiled
+extension, not a fresh CUDA-environment build or all-scene recollection.

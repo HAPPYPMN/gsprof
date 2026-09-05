@@ -25,9 +25,12 @@ records. No absent hash is inferred. Thus the package closes **offline figure
 and recorded-evidence reconstruction**; fresh GPU recollection additionally
 requires acquiring and matching these inputs and the recorded environment.
 
-Reference code uses [3DGS-Arch](https://github.com/HAPPYPMN/3DGS-Arch)
-commit `d795607a0495056046a802e4f89f9f9caba67fe9`, with
-`Hardaware/Simulator` as its scene-loader root. The exact instrumented
-rasterizer sources are bundled, with hashes checked against the original
-run manifests. For the six backend repositories/commits and per-backend
-PyTorch versions, see [BACKENDS.json](BACKENDS.json).
+The original reference loader came from the historical 3DGS-Arch commit
+`d795607a0495056046a802e4f89f9f9caba67fe9`, `Hardaware/Simulator`.
+That repository is not publicly accessible. A snapshot of its required scene-loader
+modules, imported utilities, SSIM implementation, source hashes and licenses
+are bundled in [collection/reference/loader](collection/reference/loader).
+The loader README records the working-tree changes and historical hash limit.
+No access to that historical repository is required. Exact instrumented
+rasterizer sources are also bundled and checked against original run hashes.
+The six other backends use the public repositories/commits in BACKENDS.json.

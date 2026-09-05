@@ -1,10 +1,11 @@
 {
   "reference": {
-    "repository": "https://github.com/HAPPYPMN/3DGS-Arch",
+    "repository": "historical 3DGS-Arch; not publicly accessible",
     "commit": "d795607a0495056046a802e4f89f9f9caba67fe9",
-    "loader_path": "Hardaware/Simulator",
+    "loader_path": "paper/collection/reference/loader",
     "instrumentation": "paper/collection/reference/instrumented_tile{8,12,16,24,32}",
-    "original_hashes": "paper/raw/reference/profiles/*/manifest.json"
+    "original_hashes": "paper/raw/reference/profiles/*/manifest.json",
+    "loader_hashes": "paper/collection/reference/loader/SOURCE_SHA256.json"
   },
   "Local-GS": {
     "repository": "https://github.com/tilaba/Local-GS",

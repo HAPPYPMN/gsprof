@@ -1,0 +1,27 @@
+{
+  "historical_commit": "d795607a0495056046a802e4f89f9f9caba67fe9",
+  "historical_directory": "Hardaware/Simulator",
+  "loss_utils_origin": "original reference manifest ssim_source; independently checked against ssim_source_sha256",
+  "files": {
+    "scene/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scene/cameras.py": "eaad3f2d3fa476b1507b9955648576038d4ad73d1693dcd35a77d89e49e3b206",
+    "scene/colmap_loader.py": "723fdc61e6ca0e5c71a61d4508ab6d8233b0559e89da1ebfb8ed79da84dc6dc0",
+    "scene/dataset_readers.py": "4b49131cf3da40e6f10724c5d2c074cae444cc100bd68a6cd56a81639de4047a",
+    "scene/gaussian_model.py": "3e94aa715e383529bb57572fd956fec115926fd6967a957d28c044eb9922863b",
+    "utils/__init__.py": "8294cd95e6e4e060a3a28fb66ff745c2ed5529c69745b3a8e84147385e23437b",
+    "utils/bb_utils.py": "b071a9d974a2c6514a06a88e999e6aa2d915188db38ee647cc1944216d3059d6",
+    "utils/camera_utils.py": "d5f3757efbc6a45b0ccebbdb83c499d1725a2f9686db153700a8432cf83bd18a",
+    "utils/general_utils.py": "2b81f1963628d7340edd5d045bc67289e10d9ab6c99a0e1d4b6cf7e827f344ad",
+    "utils/graphics_utils.py": "22a7ed45b3667c21f2d3f6b431e83c5e0a8a2491210dd124ad7953d247a25fe4",
+    "utils/image_utils.py": "39442761153b87a5edc905ea78ecae8d0ec7fa85a6c7b154385c88b60fc5ab23",
+    "utils/loss_utils.py": "7b11901731f738eef5c673e3ffdf4cc6c1e8f341330b1ba61942c9479016eb86",
+    "utils/sh_utils.py": "86567b5e6a064682ca83e5cd9493ede068b0b2ef4a268a8c6e3469f60dc35493",
+    "utils/system_utils.py": "8ce4503dc766a8d5543f7d4e2470f31f27f5541041fba12a26a7c9da35231608"
+  },
+  "original_manifests_record_loader_file_hashes": false,
+  "worktree_modified_helpers": [
+    "utils/camera_utils.py",
+    "utils/bb_utils.py"
+  ],
+  "snapshot_capture_date": "2026-09-05"
+}

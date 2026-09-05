@@ -1,0 +1,113 @@
+diff --git a/Hardaware/Simulator/utils/bb_utils.py b/Hardaware/Simulator/utils/bb_utils.py
+index ccbed14..1afe9e8 100644
+--- a/Hardaware/Simulator/utils/bb_utils.py
++++ b/Hardaware/Simulator/utils/bb_utils.py
+@@ -11,12 +11,39 @@ def get_radius(cov2d, det):
+     return long_radius, short_radius, r_mask
+ 
+ @torch.no_grad()
+-def get_AABB(point_images, radii, grid_x, grid_y, block_x, block_y):
++def get_radius_log(cov2d, det, opacity):
++    # 保证一维
++    opacity = opacity.view(-1)
++
++    mid = 0.5 * (cov2d[:,0,0] + cov2d[:,1,1])
++    lambda1 = mid + torch.sqrt((mid**2 - det).clip(min=0.1))
++    lambda2 = mid - torch.sqrt((mid**2 - det).clip(min=0.1))
++
++    long_lambda = torch.max(lambda1, lambda2).clamp(min=0.0)
++    short_lambda = torch.min(lambda1, lambda2).clamp(min=0.0)
++
++    safe_opacity = torch.clamp(255.0 * opacity, min=1.0)
++    log_term = torch.log(safe_opacity)              # shape: (P,)
++
++    threshold_radius = torch.sqrt((2.0 * log_term * long_lambda).clamp(min=0.0))
++    base_radius = 3.0 * torch.sqrt(long_lambda)
++
++    long_radius = torch.minimum(threshold_radius, base_radius).ceil()
++    short_radius = (3.0 * torch.sqrt(short_lambda)).ceil()
++
++    long_radius = long_radius.clamp(min=1)
++    short_radius = short_radius.clamp(min=1)
++
++    r_mask = (det > 0) & torch.isfinite(long_radius)
++    return long_radius, short_radius, r_mask
++
++@torch.no_grad()
++def get_AABB(point_images, radii, grid_x, grid_y, block_x, block_y, return_pixel_bounds=False):
+     # 计算 rect_min 和 rect_max
+     device = point_images.device
+     block_tensor = torch.tensor([block_x, block_y], dtype=torch.int32, device=device)
+     block_offset = torch.tensor([block_x - 1, block_y - 1], dtype=torch.int32, device=device)
+-    
++    radii = torch.clamp(radii, min=1)
+     rect_min = (point_images - radii[:, None]) / block_tensor
+     rect_max = (point_images + radii[:, None] + block_offset) / block_tensor
+     
+@@ -32,6 +59,11 @@ def get_AABB(point_images, radii, grid_x, grid_y, block_x, block_y):
+     
+     b_mask = ((rect_max[..., 0] - rect_min[..., 0]) * (rect_max[..., 1] - rect_min[..., 1]) > 0)
+ 
++    if return_pixel_bounds:
++        y_min = (point_images[:, 1] - radii).floor().to(torch.int32)
++        y_max = (point_images[:, 1] + radii).ceil().to(torch.int32)
++        return rect_min, rect_max, b_mask, y_min, y_max
++
+     return rect_min, rect_max, b_mask
+ 
+ def SAT_subtile(
+diff --git a/Hardaware/Simulator/utils/camera_utils.py b/Hardaware/Simulator/utils/camera_utils.py
+index a7fbc64..d5b04a7 100644
+--- a/Hardaware/Simulator/utils/camera_utils.py
++++ b/Hardaware/Simulator/utils/camera_utils.py
+@@ -3,24 +3,22 @@ import numpy as np
+ from utils.general_utils import PILtoTorch
+ from utils.graphics_utils import fov2focal
+ 
+-WARNED = False
+-
+-def loadCam(id, cam_info, resolution_scale):
++def loadCam(id, cam_info, resolution_scale=1.0, target_width=None, target_height=None):
+     orig_w, orig_h = cam_info.image.size
+ 
+-    if orig_w > 2000:
+-        global WARNED
+-        if not WARNED:
+-            print("[ INFO ] Encountered quite large input images (>1.6K pixels width), rescaling to 2K.\n "
+-                "If this is not desired, please explicitly specify '--resolution/-r' as 1")
+-            WARNED = True
+-        global_down = orig_w / 2000
++    if target_width is not None or target_height is not None:
++        if target_width is not None and target_height is not None:
++            resolution = (int(target_width), int(target_height))
++        elif target_width is not None:
++            aspect = orig_h / orig_w
++            resolution = (int(target_width), int(round(target_width * aspect)))
++        else:  # only height provided
++            aspect = orig_w / orig_h
++            resolution = (int(round(target_height * aspect)), int(target_height))
+     else:
+-        global_down = 1
+-
++        scale = float(resolution_scale)
++        resolution = (int(orig_w / scale), int(orig_h / scale))
+ 
+-    scale = float(global_down) * float(resolution_scale)
+-    resolution = (int(orig_w / scale), int(orig_h / scale))
+     resized_image_rgb = PILtoTorch(cam_info.image, resolution)
+ 
+     gt_image = resized_image_rgb[:3, ...]
+@@ -34,11 +32,11 @@ def loadCam(id, cam_info, resolution_scale):
+                   image=gt_image, gt_alpha_mask=loaded_mask,
+                   image_name=cam_info.image_name, uid=id, data_device="cuda")
+ 
+-def cameraList_from_camInfos(cam_infos, resolution_scale):
++def cameraList_from_camInfos(cam_infos, resolution_scale=1.0, target_width=None, target_height=None):
+     camera_list = []
+ 
+     for id, c in enumerate(cam_infos):
+-        camera_list.append(loadCam(id, c, resolution_scale))
++        camera_list.append(loadCam(id, c, resolution_scale, target_width, target_height))
+ 
+     return camera_list
+ 

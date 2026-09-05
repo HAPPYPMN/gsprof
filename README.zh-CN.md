@@ -1,4 +1,4 @@
-# GSProf：当前论文证据包 v0.4.0
+# GSProf：当前论文证据包 v0.4.1
 
 当前稿件的离线复现入口为 [paper/README.md](paper/README.md)。输入记录、采集源码、后端 commit、计数器插桩位置和五幅实证图的生成命令均已随版本打包，不再依赖私有 survey artifact tree。
 

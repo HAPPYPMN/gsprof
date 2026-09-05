@@ -59,7 +59,7 @@ gsprof aggregate --input matched.csv --output aggregate.csv
 gsprof catalog --repo-root PATH_TO_SURVEY_ARTIFACTS
 ```
 
-## Current paper evidence (v0.4.0)
+## Current paper evidence (v0.4.1)
 
 The [paper bundle](paper/README.md) contains the inputs and collection source
 for the current *From Splats to Silicon* manuscript. It is self-contained for
@@ -89,7 +89,7 @@ uses the pinned plotting packages and Calibri font (not redistributed).
 
 The old `gsprof demo --repo-root ...` and `validate_real_records.py` interfaces
 remain legacy external-tree adapters. Their historical five-backend input
-layout is not the current release reproduction command. Package version 0.4.0
+layout is not the current release reproduction command. Package version 0.4.1
 continues to use schema 3.0; see [field definitions](docs/ARCHITECTURE.md).
 
 Standalone diagnostic plots can be regenerated after the record rebuild:

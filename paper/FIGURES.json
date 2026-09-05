@@ -1,6 +1,6 @@
 {
   "manuscript": "From Splats to Silicon",
-  "snapshot": "2026-09-05, six-backend version; v0.4.0",
+  "snapshot": "2026-09-05, six-backend version; v0.4.1",
   "path_base": "repository root",
   "common_metadata": [
     "paper/BACKENDS.json",

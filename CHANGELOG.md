@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- Bundle the exact reference scene/checkpoint loader and SSIM source, source hashes and original licenses, removing a non-public historical repository from GPU recollection instructions.
+- Preserve all measurement records, plots and older tags, including v0.4.0.
+
 ## 0.4.0
 
 - Publish the current paper evidence bundle: six backends, Faster-GS matched records, raw repeats/NCU records, collection source and commits, and all five empirical figure inputs/commands.

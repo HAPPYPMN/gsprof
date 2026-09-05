@@ -21,3 +21,8 @@ or derived collection code, research inputs or fonts.
 - Literature CSVs contain extracted numerical evidence and primary locators,
   not copies of the original articles. Original measured records and plots
   are supplied as the authors' research artifact.
+
+The bundled reference loader retains its Graphdeco-derived research license
+and the historical authors' MIT attribution under
+`paper/collection/reference/loader/`. The historical repository is not a
+public recollection dependency.

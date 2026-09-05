@@ -45,6 +45,10 @@ def main():
 def save(fig,name):
     out=ROOT/'figures';out.mkdir(exist_ok=True)
     fig.savefig(out/(name+'.svg'),metadata={'Date':None})
+    svg=out/(name+'.svg')
+    # Matplotlib emits trailing spaces in path data; normalize serialization
+    # without changing coordinates or rendering.
+    svg.write_text('\n'.join(line.rstrip() for line in svg.read_text(encoding='utf-8').splitlines())+'\n',encoding='utf-8')
     fig.savefig(out/(name+'.png'),dpi=160)
     fig.savefig(out/(name+'.pdf'),metadata={'CreationDate':None,'ModDate':None})
     plt.close(fig)

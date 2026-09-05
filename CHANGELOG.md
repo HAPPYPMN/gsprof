@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+- Publish the current paper evidence bundle: six backends, Faster-GS matched records, raw repeats/NCU records, collection source and commits, and all five empirical figure inputs/commands.
+- Add an offline rebuild and hash/record/figure checks; preserve the approved figure pixels and dimensions.
+- Publish the 62-paper evidence matrix, primary locators, applicability rules and exact denominators.
+- Document the actual post-projection N_active observation and keep native sort-only, complete Sorting and fused replay scopes distinct.
+- Retain schema 3.0 and all older tags. New package version does not change measurement values.
+
 ## 0.3.0
 
 - Keep Projection–Sorting–Blending as the three forward stages. Move reference

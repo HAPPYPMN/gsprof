@@ -1,0 +1,246 @@
+{
+  "args": {
+    "scene": "bonsai",
+    "variant": "basis",
+    "views": "0,1,2,3",
+    "repeats": 30,
+    "warmup": 5,
+    "output": "/data/peiminnan/gsprof-new-baselines-20260905/fastergs/results/bonsai_basis_timing_r2",
+    "ncu_stage": null,
+    "width": 800
+  },
+  "source_commit": "7ebae160fa1bc388f082bd4ec74316de6dd9992a",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.1.1+cu118",
+  "cuda": "11.8",
+  "ply": "/data/peiminnan/3DGS-Arch/model/bonsai/point_cloud/iteration_30000/point_cloud.ply",
+  "ply_sha256": "a16af6d8815498ffbf9eb5d5ee93f5bcc9dca34c4e3eb6f7a796ef9e97c0d273",
+  "settings": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "checks": [
+    {
+      "scene": "bonsai",
+      "variant": "basis",
+      "view": 0,
+      "image": "DSCF5565",
+      "width": 800,
+      "height": 533,
+      "gaussians": 1244819,
+      "pairs": 1950761,
+      "mse": 0.003495985409244895,
+      "psnr_db": 24.56430388594171,
+      "render_sha256_u8": "cb476a02f7b58f52904cf81fb3970e645dffc70e72cbfdde81ea049898c45eb2",
+      "gt_sha256_u8": "38f0fd4ef57eab8e071013617163326bba390c4ca52154bc512f8cd83f84e763",
+      "reference_psnr_db": 24.560375501857514,
+      "reference_max_abs": 0.030457019805908203,
+      "reference_rmse": 0.0003051385865546763,
+      "reference_ssim": 0.8916094303131104,
+      "ssim": 0.8916422724723816,
+      "loss": 0.050871532410383224,
+      "peak_allocated_mib": 2040.37939453125,
+      "grad_stats": [
+        {
+          "finite": true,
+          "l2": 0.06531911343336105,
+          "max_abs": 0.036431197077035904
+        },
+        {
+          "finite": true,
+          "l2": 0.002196164336055517,
+          "max_abs": 0.0005589776556007564
+        },
+        {
+          "finite": true,
+          "l2": 0.00850570760667324,
+          "max_abs": 0.0011042443802580237
+        },
+        {
+          "finite": true,
+          "l2": 0.004286520648747683,
+          "max_abs": 0.0038441368378698826
+        },
+        {
+          "finite": true,
+          "l2": 0.12077400833368301,
+          "max_abs": 0.05556902661919594
+        },
+        {
+          "finite": true,
+          "l2": 0.04926581308245659,
+          "max_abs": 0.03696233779191971
+        }
+      ]
+    },
+    {
+      "scene": "bonsai",
+      "variant": "basis",
+      "view": 1,
+      "image": "DSCF5573",
+      "width": 800,
+      "height": 533,
+      "gaussians": 1244819,
+      "pairs": 1509755,
+      "mse": 0.001406888011842966,
+      "psnr_db": 28.51740470990479,
+      "render_sha256_u8": "c4326c7b5961fc7cd907476b4d05da3af775bb0820b7452c0e3baa93dad1a91b",
+      "gt_sha256_u8": "175c0818a4a466153890c606f12957a227164b693716d67f639c60c5e5857d38",
+      "reference_psnr_db": 28.515498341423182,
+      "reference_max_abs": 0.014726817607879639,
+      "reference_rmse": 0.00018166680820286274,
+      "reference_ssim": 0.9334019422531128,
+      "ssim": 0.9334136843681335,
+      "loss": 0.030707672238349915,
+      "peak_allocated_mib": 2049.16748046875,
+      "grad_stats": [
+        {
+          "finite": true,
+          "l2": 0.021957363933324814,
+          "max_abs": 0.00101374089717865
+        },
+        {
+          "finite": true,
+          "l2": 0.0011951122432947159,
+          "max_abs": 0.00034783646697178483
+        },
+        {
+          "finite": true,
+          "l2": 0.0046286494471132755,
+          "max_abs": 0.0005597479757852852
+        },
+        {
+          "finite": true,
+          "l2": 0.00035080386442132294,
+          "max_abs": 0.00016769523790571839
+        },
+        {
+          "finite": true,
+          "l2": 0.021423671394586563,
+          "max_abs": 0.001689407741650939
+        },
+        {
+          "finite": true,
+          "l2": 0.002439402975142002,
+          "max_abs": 0.0004746866470668465
+        }
+      ]
+    },
+    {
+      "scene": "bonsai",
+      "variant": "basis",
+      "view": 2,
+      "image": "DSCF5581",
+      "width": 800,
+      "height": 533,
+      "gaussians": 1244819,
+      "pairs": 1791975,
+      "mse": 0.0009883461752906442,
+      "psnr_db": 30.05090914029536,
+      "render_sha256_u8": "d5b1543f216f3a2747ffcd131ff83d740a88c962aaf8d91d5e328770e89ce64c",
+      "gt_sha256_u8": "70c11d2318049baebbe1b2b1c14c484d0c100454f57992c34b3c065d93992296",
+      "reference_psnr_db": 30.05316615959268,
+      "reference_max_abs": 0.0226161926984787,
+      "reference_rmse": 0.0002479885006323457,
+      "reference_ssim": 0.9490195512771606,
+      "ssim": 0.9490224719047546,
+      "loss": 0.024047404527664185,
+      "peak_allocated_mib": 2055.69873046875,
+      "grad_stats": [
+        {
+          "finite": true,
+          "l2": 0.021757634356617928,
+          "max_abs": 0.0016789365326985717
+        },
+        {
+          "finite": true,
+          "l2": 0.000869080307893455,
+          "max_abs": 0.0001683159061940387
+        },
+        {
+          "finite": true,
+          "l2": 0.003365933196619153,
+          "max_abs": 0.00031891450635157526
+        },
+        {
+          "finite": true,
+          "l2": 0.00044132949551567435,
+          "max_abs": 0.0002347304398426786
+        },
+        {
+          "finite": true,
+          "l2": 0.022457154467701912,
+          "max_abs": 0.0013626206200569868
+        },
+        {
+          "finite": true,
+          "l2": 0.0022693146020174026,
+          "max_abs": 0.000996893853880465
+        }
+      ]
+    },
+    {
+      "scene": "bonsai",
+      "variant": "basis",
+      "view": 3,
+      "image": "DSCF5589",
+      "width": 800,
+      "height": 533,
+      "gaussians": 1244819,
+      "pairs": 1915477,
+      "mse": 0.001198817859403789,
+      "psnr_db": 29.2124679577082,
+      "render_sha256_u8": "82f30aad6224f41a1df99451824886ca15279c9d5819929770d97054bedf3b79",
+      "gt_sha256_u8": "82e4228846e5960d86e1794a737ab94f4ea5c302c8cde57bf677c1059092a7c9",
+      "reference_psnr_db": 29.212890136523058,
+      "reference_max_abs": 0.01642736792564392,
+      "reference_rmse": 0.0002524629235267639,
+      "reference_ssim": 0.941362202167511,
+      "ssim": 0.941398561000824,
+      "loss": 0.026173412799835205,
+      "peak_allocated_mib": 2058.556640625,
+      "grad_stats": [
+        {
+          "finite": true,
+          "l2": 0.026173310354351997,
+          "max_abs": 0.004535381682217121
+        },
+        {
+          "finite": true,
+          "l2": 0.0009302154649049044,
+          "max_abs": 0.0001100314620998688
+        },
+        {
+          "finite": true,
+          "l2": 0.00360270868986845,
+          "max_abs": 0.0002424606791464612
+        },
+        {
+          "finite": true,
+          "l2": 0.0005482041160576046,
+          "max_abs": 0.0002963971346616745
+        },
+        {
+          "finite": true,
+          "l2": 0.027224291115999222,
+          "max_abs": 0.001681573805399239
+        },
+        {
+          "finite": true,
+          "l2": 0.003918129950761795,
+          "max_abs": 0.0017903519328683615
+        }
+      ]
+    }
+  ],
+  "boundary": "fixed-checkpoint replay: independent full forward; Forward + 0.8 L1/0.2 DSSIM + Backward + Adam. Restore excluded. No densification/pruning/data-loading; no convergence claim.",
+  "optimizer": "torch.optim.Adam default foreach=None, fused=None",
+  "optimizer_state": "allocated arrays reset to zero moments/step before every repeat; identical checkpoint restored; first-update arithmetic without allocation",
+  "script_sha256": "6f226d8fc32867a848d84c4275a1517be5bf89b7f2bca656aa6302dcc34bc852",
+  "ncu_timing_not_for_speedup": false
+}

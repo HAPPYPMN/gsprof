@@ -1,0 +1,2 @@
+method,local_scope,broader_scope,local_speedup,broader_speedup,verdict,reason
+Balanced 3DGS,forward renderCUDA kernel,full training,7.51947274,1.085,unpaired,"The two values use different workloads and incompatible configurations; they are retained for audit only and are not connected in Fig. 8."

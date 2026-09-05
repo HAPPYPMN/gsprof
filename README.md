@@ -59,52 +59,42 @@ gsprof aggregate --input matched.csv --output aggregate.csv
 gsprof catalog --repo-root PATH_TO_SURVEY_ARTIFACTS
 ```
 
-## Rebuild the survey records
+## Current paper evidence (v0.4.0)
 
-When GSProf is located at `open_source/gsprof` inside the accompanying survey
-artifact tree, run:
-
-```powershell
-$env:PYTHONPATH = "src"
-python -m gsprof demo --repo-root ../.. --output-dir build/demo
-```
-
-The command produces:
-
-- `profiles.csv`: 320 controlled workload records and 20 same-input backend
-  records;
-- `matched_conditions.csv`: 98 matched runtime conditions;
-- `matched_aggregate.csv`: five condition-level summaries;
-- `catalog_report.json`: availability of the registered inputs and entry points.
-
-Each record carries its source type and locator. Matched records also preserve
-the baseline, optimized configuration, input condition, and timing scope.
-
-`workload-3090` discovers `../profiles/RUN_ID/timing_raw.csv` relative to the
-input directory, or accepts `--timings-root`. `same-input-backends` discovers
-the adjacent `ncu_kernel_raw_normalized.csv`, or accepts `--kernels`.
-Explicit paths are required to exist. Existing measurements are read-only.
-
-## v0.3.0 validation and plots
-
-Schema 3.0 separates complete stage timing, sorting-kernel timing, and replay
-kernel buckets. See [field definitions and migration](docs/ARCHITECTURE.md).
-Rebuild the release statistics and standalone plots from existing records:
+The [paper bundle](paper/README.md) contains the inputs and collection source
+for the current *From Splats to Silicon* manuscript. It is self-contained for
+offline validation and figure reconstruction; no private survey tree is needed.
 
 ```bash
-python scripts/validate_real_records.py --repo-root ../..
-python -m pip install -e ".[plots]"
-python scripts/plot_stage_validation.py
+python scripts/check_paper_bundle.py
+python scripts/rebuild_paper_records.py
+python -m pip install -r requirements-paper.txt
+python paper/scripts/aggregate_fig4.py --output build/fig4_aggregate.csv
+python scripts/rebuild_paper.py --output-dir build/paper
 ```
 
-The validation checks repeat identities, exact operation partitioning, original
-Forward medians, NCU launch identities, and timing conservation. Results are
-stored under `validation/`; figures under `figures/`. These are repository
-artifacts; the accompanying manuscript's data and figures are not overwritten.
+Published exports contain **24 views from six backends**, including Faster-GS;
+**320 reference views / 9,600 repetitions**; **532 NCU launches**; and
+**106 matched conditions / six method aggregates**. Original records remain
+under `paper/raw`; normal Forward timing and profiler replay are separate.
+`N_active` is observed after projection and footprint acceptance in these
+collectors, not the number submitted to Projection; see [counter sites](paper/COUNTERS.md).
 
-![Reference stage timing](figures/reference_stage_timing.svg)
+Use [FIGURES.json](paper/FIGURES.json) for each empirical figure's input records,
+provenance, collector and generation command. [COVERAGE.md](paper/COVERAGE.md)
+links the 62-paper audit matrix, evidence locators, applicability rules and all
+numerators/denominators. [COLLECT.md](paper/COLLECT.md) explains GPU recollection,
+upstream dependencies and model acquisition. Exact approved figure appearance
+uses the pinned plotting packages and Calibri font (not redistributed).
 
-![Separate NCU replay scopes](figures/backend_replay_scopes.svg)
+The old `gsprof demo --repo-root ...` and `validate_real_records.py` interfaces
+remain legacy external-tree adapters. Their historical five-backend input
+layout is not the current release reproduction command. Package version 0.4.0
+continues to use schema 3.0; see [field definitions](docs/ARCHITECTURE.md).
+
+Standalone diagnostic plots can be regenerated after the record rebuild:
+`python scripts/plot_stage_validation.py`. They are repository diagnostics,
+separate from the unchanged manuscript figures.
 
 ## Repository layout
 

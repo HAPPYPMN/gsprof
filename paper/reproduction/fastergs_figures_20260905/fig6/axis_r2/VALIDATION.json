@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "scope": "Panel d axis transform and label placement only; preview, no paper integration",
+  "transform": "asinh((ratio - 1) / 0.05), identical on both axes",
+  "tick_labels": "Actual ratios, not transformed values",
+  "limits": [
+    0.975,
+    24.0
+  ],
+  "ticks": [
+    1,
+    1.1,
+    1.5,
+    2,
+    4,
+    8,
+    16
+  ],
+  "monotonic_invertible": true,
+  "all_conditions_visible": true,
+  "data_unchanged": true,
+  "panels_abc_pixel_identical": true,
+  "png_dimensions": [
+    2925,
+    741
+  ],
+  "pdf_mediabox_unchanged": [
+    0.0,
+    0.0,
+    526.6079711914062,
+    133.4976348876953
+  ],
+  "protected_sha256": {
+    "data\\fastergs_conditions_preview.csv": "0bd74b7b4ebc88dc03616d6922f98c282b083a5c71030e470f10cf399e8961a6",
+    "data\\fastergs_master_preview.csv": "007ad34cbd72f1adb4ba3d27f11687bc3f5ba2894deb2c37b67df1d9ac008ac8",
+    "data\\paired_ratios.csv": "9cae91847caece23bc8c3fdc12b63539981b3df234a45fdc67e482b3124bb67d",
+    "data\\runtime_synthesis_condition_level.csv": "4f0329334819abbe1c5bebb0226b5690a118e0d5f2a38bbbae5aa8ab8113a4fc",
+    "data\\runtime_synthesis_master.csv": "b34976f8e4278718df33ff51b89214c4d504d9f757a918034610e43c548f4b8d",
+    "data\\runtime_tile_paired_view_metrics_5tiles.csv": "4afc53655f33c7c8d7bd530c63d495b5558ff9a17c0a113fa610442f5545e1ea"
+  }
+}

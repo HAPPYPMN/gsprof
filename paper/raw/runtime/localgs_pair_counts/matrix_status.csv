@@ -1,0 +1,9 @@
+run_id,status,start_utc,end_utc
+localgs_pair_01_baseline_bicycle,ok,2026-08-30T17:29:28Z,2026-08-30T17:29:39Z
+localgs_pair_02_baseline_bonsai,ok,2026-08-30T17:29:39Z,2026-08-30T17:29:44Z
+localgs_pair_03_baseline_truck,ok,2026-08-30T17:29:44Z,2026-08-30T17:29:51Z
+localgs_pair_04_baseline_drjohnson,ok,2026-08-30T17:29:51Z,2026-08-30T17:29:59Z
+localgs_pair_05_localgs_bicycle,ok,2026-08-30T17:29:59Z,2026-08-30T17:30:09Z
+localgs_pair_06_localgs_bonsai,ok,2026-08-30T17:30:09Z,2026-08-30T17:30:15Z
+localgs_pair_07_localgs_truck,ok,2026-08-30T17:30:15Z,2026-08-30T17:30:21Z
+localgs_pair_08_localgs_drjohnson,ok,2026-08-30T17:30:21Z,2026-08-30T17:30:29Z

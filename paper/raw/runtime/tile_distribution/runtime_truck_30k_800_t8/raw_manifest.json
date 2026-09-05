@@ -1,0 +1,130 @@
+[
+  {
+    "view_id": 0,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_000.npz",
+    "sha256": "b501f4f90611f3938820939b8da5d71a0ca88c8a860ff6cd4dae813cb374e109",
+    "tile_count": 5600,
+    "n_pair": 8883966
+  },
+  {
+    "view_id": 1,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_001.npz",
+    "sha256": "2467dba59aaa780fd7379ef2c7f470ead883bd2c019053fef940a1e2cbd1c9bb",
+    "tile_count": 5600,
+    "n_pair": 9232016
+  },
+  {
+    "view_id": 2,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_002.npz",
+    "sha256": "cb64102eef87f2433453bdbc4f54b48731530a3f33f2a656cd3dea3af226cf77",
+    "tile_count": 5600,
+    "n_pair": 10040582
+  },
+  {
+    "view_id": 3,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_003.npz",
+    "sha256": "8bc7cee344a8074ee0debdcc7cdd86a8630efbd3e1f7529834bedb90fc5ead0b",
+    "tile_count": 5600,
+    "n_pair": 8576737
+  },
+  {
+    "view_id": 4,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_004.npz",
+    "sha256": "561159133357ae7323a6937c31a3748c0c3f264b05e2dfaccb0c00e0911ae9e6",
+    "tile_count": 5600,
+    "n_pair": 10939683
+  },
+  {
+    "view_id": 5,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_005.npz",
+    "sha256": "705d58bc1a0244130c2676ccd12a30e5db00b2eb0c94a2390a1b32239671abb2",
+    "tile_count": 5600,
+    "n_pair": 8960673
+  },
+  {
+    "view_id": 6,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_006.npz",
+    "sha256": "bd4ef3f7a2a51794be40ad27a1553404de0592bd057042a5a66c1c855e6ae0a8",
+    "tile_count": 5600,
+    "n_pair": 8845982
+  },
+  {
+    "view_id": 7,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_007.npz",
+    "sha256": "11d6714c1978254d83de48eea9b08d51aeb4b08417768b600dbbd0547173d832",
+    "tile_count": 5600,
+    "n_pair": 10527439
+  },
+  {
+    "view_id": 8,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_008.npz",
+    "sha256": "efbdf7162cc4a9eba70d77423faee3b06b7cc51046f6923fe47e8aea29177fca",
+    "tile_count": 5600,
+    "n_pair": 9747757
+  },
+  {
+    "view_id": 9,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_009.npz",
+    "sha256": "87b251bd4241bb4f1544bdaeac02f2a2f83a83aff82193e1c6fdb817ef7b7649",
+    "tile_count": 5600,
+    "n_pair": 8572930
+  },
+  {
+    "view_id": 10,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_010.npz",
+    "sha256": "d82196c302532b839497fea82c53afcf48051d416af2ea469cceafa51d542e51",
+    "tile_count": 5600,
+    "n_pair": 7117862
+  },
+  {
+    "view_id": 11,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_011.npz",
+    "sha256": "8b6ef29094fcb232513ccf43461b71046a08d7ca49d540ba1ff0f8d0866b2f86",
+    "tile_count": 5600,
+    "n_pair": 9061989
+  },
+  {
+    "view_id": 12,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_012.npz",
+    "sha256": "0ab4fcb54d7a64ae92180ca367e904f005022c3493a12036b68f3659b094ce5c",
+    "tile_count": 5600,
+    "n_pair": 9199023
+  },
+  {
+    "view_id": 13,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_013.npz",
+    "sha256": "7030851f667c67fc3dd3e1975b8546598ad52c88e7c34156bcc2b9bc814a9a6e",
+    "tile_count": 5600,
+    "n_pair": 8358911
+  },
+  {
+    "view_id": 14,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_014.npz",
+    "sha256": "ceb37db4d8e6711c78b2f4ab7edf46583675c892c4586a60c683593c15db943e",
+    "tile_count": 5600,
+    "n_pair": 7710496
+  },
+  {
+    "view_id": 15,
+    "camera_uid": 1,
+    "file": "raw_tile_lists/view_015.npz",
+    "sha256": "218ec73220fff3bf7c369a8b6a97e72dc3608a0fbca23e96cfc42d0ee03a005f",
+    "tile_count": 5600,
+    "n_pair": 7633788
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "backend": "Graphdeco official",
+  "classification": "same-model renderer-only",
+  "commit": "2eee0e26d2d5fd00ec462df47752223952f6bf4e",
+  "cuda": "11.8",
+  "device": "NVIDIA GeForce RTX 3090",
+  "extension_commit": "59f5f77e3ddbac3ed9db93ec2cfe99ed6c5d121d",
+  "field_semantics": {
+    "active_count": "count(radii > 0) from official preprocess output",
+    "gpu_ms": "outer CUDA-event time around direct official _C forward call",
+    "pair_count": "C++ num_rendered = final prefix-sum length before official radix sort"
+  },
+  "model": "/data/peiminnan/gaussian-splatting/output/truck",
+  "raw_timing_rows_expected": 4,
+  "repeat_count_per_view": 1,
+  "resolution": [
+    800,
+    446
+  ],
+  "simple_knn_commit": "44f764299fa305faf6ec5ebd99939e0508331503",
+  "source": "/data/peiminnan/gaussian-splatting/data/truck",
+  "stored_bytes": 630225580,
+  "timing_boundary": "each repeat independently: wall_start; cuda_start.record; render; cuda_end.record; cuda.synchronize; wall_end",
+  "torch": "2.1.1+cu118",
+  "unavailable": [
+    "evaluated_contributions",
+    "blended_contributions",
+    "sort_time",
+    "dram_bytes_ncu_permission_blocked"
+  ],
+  "view_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "warmup_count": 5,
+  "warmup_excluded_from_raw": true
+}

@@ -1,0 +1,51 @@
+{
+  "Graphdeco": {
+    "repository": "https://github.com/graphdeco-inria/gaussian-splatting",
+    "commit": "2eee0e26d2d5fd00ec462df47752223952f6bf4e",
+    "extension_commit": "59f5f77e3ddbac3ed9db93ec2cfe99ed6c5d121d",
+    "torch": "2.1.1+cu118",
+    "manifest": "paper/raw/backends/graphdeco_formal_samegpu_r2/manifest.json",
+    "raw_timings": "paper/raw/backends/graphdeco_formal_samegpu_r2/raw_repeats.csv"
+  },
+  "gsplat": {
+    "repository": "https://github.com/nerfstudio-project/gsplat",
+    "commit": "937e29912570c372bed6747a5c9bf85fed877bae",
+    "extension_commit": "gsplat internal CUDA extension at same commit",
+    "torch": "2.6.0+cu118",
+    "manifest": "paper/raw/backends/gsplat_formal_samegpu_r3/manifest.json",
+    "raw_timings": "paper/raw/backends/gsplat_formal_samegpu_r3/raw_repeats.csv"
+  },
+  "FlashGS": {
+    "repository": "https://github.com/InternLandMark/FlashGS",
+    "commit": "cdfc4e4002318423eda356eed02df8e01fa32cb6",
+    "extension_commit": "",
+    "torch": "2.6.0+cu118",
+    "manifest": "paper/raw/backends/flashgs_formal_samegpu_r2/manifest.json",
+    "raw_timings": "paper/raw/backends/flashgs_formal_samegpu_r2/raw.csv"
+  },
+  "StopThePop": {
+    "repository": "https://github.com/r4dl/StopThePop",
+    "commit": "859b11bde9195e19a1c40536e1ab16765b64b365",
+    "extension_commit": "d8cad09919ff49b11be3d693d1e71fa792f559bb",
+    "torch": "2.1.1+cu118",
+    "manifest": "paper/raw/backends/stopthepop_formal_samegpu_r2/manifest.json",
+    "raw_timings": "paper/raw/backends/stopthepop_formal_samegpu_r2/raw_repeats.csv"
+  },
+  "Speedy-Splat": {
+    "repository": "https://github.com/j-alex-hanson/speedy-splat",
+    "commit": "34c45c6d9b8bd6110231864f2f358b6d3abbf73d",
+    "extension_commit": "b38abb6da7a7217999f8c5ec0e9219284464ffe0",
+    "torch": "2.1.1+cu118",
+    "manifest": "paper/raw/backends/speedy_formal_samegpu_r2/manifest.json",
+    "raw_timings": "paper/raw/backends/speedy_formal_samegpu_r2/raw_repeats.csv"
+  },
+  "Faster-GS": {
+    "repository": "https://github.com/nerficg-project/faster-gaussian-splatting",
+    "commit": "7ebae160fa1bc388f082bd4ec74316de6dd9992a",
+    "branch": "FasterGSTestbed",
+    "torch": "2.1.1+cu118",
+    "manifest": "paper/raw/fastergs_fig8/timings/manifest.json",
+    "raw_timings": "paper/raw/fastergs_fig8/timings/raw_repeats.csv",
+    "configuration": "seven flags; no Morton ordering or separate SH buffers"
+  }
+}

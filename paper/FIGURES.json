@@ -1,0 +1,122 @@
+{
+  "manuscript": "From Splats to Silicon",
+  "snapshot": "2026-09-05, six-backend version; v0.4.0",
+  "path_base": "repository root",
+  "common_metadata": [
+    "paper/BACKENDS.json",
+    "paper/COUNTERS.md",
+    "paper/COLLECT.md",
+    "paper/SHA256SUMS.json",
+    "paper/COLLECTIONS.json"
+  ],
+  "figures": [
+    {
+      "number": 1,
+      "kind": "conceptual",
+      "description": "Research timeline; not a measured chart"
+    },
+    {
+      "number": 2,
+      "kind": "conceptual",
+      "description": "Forward execution path and count definitions"
+    },
+    {
+      "number": 3,
+      "kind": "conceptual",
+      "description": "Algorithm intervention schematic"
+    },
+    {
+      "number": 4,
+      "kind": "empirical",
+      "output": "fig_ch3_four_stage_workload.pdf",
+      "inputs": [
+        "paper/data/fig6_four_stage_aggregate.csv",
+        "paper/literature/ch4_four_stage_raw_master.csv",
+        "paper/literature/fig4_sources/source_manifest.csv",
+        "paper/literature/fig4_sources/verified_operands.csv",
+        "paper/literature/evidence_master_literature.csv"
+      ],
+      "collection": "Primary-paper operands and locators in the literature CSVs; no new GPU measurement for this figure",
+      "generation": "python scripts/rebuild_paper.py --figure 4 --output-dir build/paper",
+      "scope": "Within-source reported/derived ratios, original quality/context flags; no cross-paper ranking"
+    },
+    {
+      "number": 5,
+      "kind": "conceptual",
+      "description": "Runtime filtering, scheduling and data-placement schematic"
+    },
+    {
+      "number": 6,
+      "kind": "empirical",
+      "output": "fig_runtime_workload_execution_synthesis_5tiles_4x1_r1p3a.pdf",
+      "inputs": [
+        "paper/data/runtime_tile_paired_view_metrics_5tiles.csv",
+        "paper/data/runtime_synthesis_condition_level.csv",
+        "paper/data/runtime_synthesis_master.csv",
+        "paper/data/fastergs_conditions_preview.csv",
+        "paper/data/fastergs_master_preview.csv",
+        "paper/raw/reference/profiles",
+        "paper/raw/runtime",
+        "paper/raw/tile_extra",
+        "paper/raw/fastergs_fig6"
+      ],
+      "collection": [
+        "paper/collection/reference/profile_runner.py",
+        "paper/collection/runtime/collect_tile_distribution.py",
+        "paper/collection/runtime/benchmark_localgs_forward.py",
+        "paper/collection/runtime/collect_localgs_pair_counts.py",
+        "paper/collection/portable/fastergs_initial.py"
+      ],
+      "generation": "python scripts/rebuild_paper.py --figure 6 --output-dir build/paper",
+      "scope": "Four scenes x16views x5tiles; panel d:98original+8Faster-GS source-matched conditions, asinh axes; Fig6 Faster-GS times a wrapper, not the Fig8 native interface"
+    },
+    {
+      "number": 7,
+      "kind": "empirical",
+      "output": "fig_ch6_unified_workload_characterization.pdf",
+      "inputs": [
+        "paper/data/VIEW_LEVEL_COMBINED.csv",
+        "paper/data/fig11_correlations.csv",
+        "paper/raw/reference/profiles"
+      ],
+      "collection": [
+        "paper/collection/reference/profile_runner.py",
+        "paper/collection/reference/instrumented_tile16/cuda_rasterizer/forward.cu",
+        "paper/collection/reference/instrumented_tile16/cuda_rasterizer/rasterizer_impl.cu"
+      ],
+      "generation": "python scripts/rebuild_paper.py --figure 7 --output-dir build/paper",
+      "scope": "320 fixed-population view records; plotted sort_ms_median is the native radix-sort timer, not full Sorting; complete Sorting is separately reconstructed from per-repeat sums in validation/reference_profiles.csv"
+    },
+    {
+      "number": 8,
+      "kind": "empirical",
+      "output": "fig_same_input_backend_realization.pdf",
+      "inputs": [
+        "paper/data/same_input_backend_per_view.csv",
+        "paper/data/same_input_backend_summary.csv",
+        "paper/data/canonical_kernel_mapping.csv",
+        "paper/raw/backends",
+        "paper/raw/fastergs_fig8"
+      ],
+      "collection": [
+        "paper/collection/backends/adapters",
+        "paper/collection/portable/fastergs_fig8.py"
+      ],
+      "generation": "python scripts/rebuild_paper.py --figure 8 --output-dir build/paper",
+      "scope": "Six backends x4Truck views,720unprofiled Forward repeats,532NCU launches; N_active is post-projection pair-producing; fused scopes unsplit; memory/quality supplement table uses these same records"
+    },
+    {
+      "number": 9,
+      "kind": "empirical",
+      "output": "fig_ch7_reporting_coverage.pdf",
+      "inputs": [
+        "paper/data/ch7_reporting_coverage.csv",
+        "paper/data/ch7_reporting_coverage_counts.csv",
+        "paper/data/ch7_joint_evidence_coverage.csv"
+      ],
+      "collection": "62-paper primary-source audit; per-metric locators and applicability rationale in each row, rules in paper/COVERAGE.md",
+      "generation": "python scripts/rebuild_paper.py --figure 9 --output-dir build/paper",
+      "scope": "Field availability in audited subset, not same-configuration causal evidence or a population estimate"
+    }
+  ]
+}

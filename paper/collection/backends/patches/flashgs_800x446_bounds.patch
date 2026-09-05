@@ -1,0 +1,21 @@
+diff --git a/csrc/cuda_rasterizer/render.cu b/csrc/cuda_rasterizer/render.cu
+--- a/csrc/cuda_rasterizer/render.cu
++++ b/csrc/cuda_rasterizer/render.cu
+@@ -536,10 +536,13 @@ __global__ void renderCUDA(
+ 			{
+ 				int pix_x = blockIdx.x * BLOCK_X + threadIdx.x * THREAD_X + j;
+ 				int pix_y = blockIdx.y * BLOCK_Y + threadIdx.y * THREAD_Y + i;
+-				int pix_id = width * pix_y + pix_x;
+-				out_color[pix_id].x = encode(bg_color.x);
+-				out_color[pix_id].y = encode(bg_color.y);
+-				out_color[pix_id].z = encode(bg_color.z);
++				if (pix_x < width && pix_y < height)
++				{
++					int pix_id = width * pix_y + pix_x;
++					out_color[pix_id].x = encode(bg_color.x);
++					out_color[pix_id].y = encode(bg_color.y);
++					out_color[pix_id].z = encode(bg_color.z);
++				}
+ 			}
+ 		}
+ 	}

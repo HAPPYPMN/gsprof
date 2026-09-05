@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "unique_kernels": 532,
+  "views": 24,
+  "backends": 6,
+  "stage_names": [
+    "Projection",
+    "Sorting",
+    "Blending",
+    "Projection+Sorting",
+    "Other kernels"
+  ],
+  "raw_duration_and_traffic_conserved_per_view": true,
+  "independent_forward_counts_memory_quality_unchanged": true,
+  "sum_before_median": true,
+  "composition_normalization": "Each stage median / sum of all stage medians, after per-view kernel sums",
+  "joint_measurements": "FlashGS and Faster-GS fused Projection+Sorting; no estimated splitting",
+  "legend_position_unchanged": true,
+  "panels_a_c_d_pixel_identical": true,
+  "png_size": [
+    2068,
+    703
+  ],
+  "pdf_mediabox": [
+    0.0,
+    0.0,
+    496.448486328125,
+    168.7769775390625
+  ],
+  "input_sha256": {
+    "fastergs_kernels.csv": "ef43ed4d1275328a3055743873f33a8b77f8e1189010255b010b1f3fda71e86e",
+    "legacy_per_view.csv": "0e61072e7b49d4f3888ef5fedbc082b7d019059b52e250309c64cdb9aa14d7cb",
+    "legacy_summary.csv": "3159d77a990b536ff099053eea70d173e4e53077a33f994784a91c57ee955f8c",
+    "original_kernels.csv": "c633795af486f99123a79ff10e8be64a7830e4487051c1bfab379b5f6b0e1777"
+  }
+}

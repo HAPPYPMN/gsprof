@@ -1,0 +1,26 @@
+{
+  "backend": "FlashGS",
+  "commit": "cdfc4e4002318423eda356eed02df8e01fa32cb6",
+  "ply": "/data/peiminnan/gaussian-splatting/output/truck/point_cloud/iteration_30000/point_cloud.ply",
+  "ply_sha256": "65ecf4058135a030cddd2198326f67172a4101344b0b54a3fa370cf45ea9688c",
+  "cameras_sha256": "802e9eb9ee7deb034309baecca6d7de2a02b0cb70897a06bdb9ae36ba5bfd5c6",
+  "views": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "resolution": [
+    800,
+    446
+  ],
+  "max_pairs": 8388608,
+  "warmup": 5,
+  "repeats": 30,
+  "torch": "2.6.0+cu118",
+  "cuda": "11.8",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "n_active_definition": "number of unique Gaussian IDs in values_unsorted[:n_pair] from an independent counter pass",
+  "n_pair_definition": "official curr_offset after exact pair emission",
+  "timing_note": "total and stages are separate CUDA-event passes; resident tensors; no I/O/quality in timed regions"
+}

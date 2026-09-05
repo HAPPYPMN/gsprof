@@ -1,0 +1,9 @@
+order,variant,scene,width,height,build_name,source_name
+1,baseline,bicycle,800,532,localgs_same_source_baseline_r2,local-gs-baseline-clean-r2
+2,baseline,bonsai,800,533,localgs_same_source_baseline_r2,local-gs-baseline-clean-r2
+3,baseline,truck,800,446,localgs_same_source_baseline_r2,local-gs-baseline-clean-r2
+4,baseline,drjohnson,800,526,localgs_same_source_baseline_r2,local-gs-baseline-clean-r2
+5,localgs,bicycle,800,532,localgs_cc141d1_r2,local-gs-clean
+6,localgs,bonsai,800,533,localgs_cc141d1_r2,local-gs-clean
+7,localgs,truck,800,446,localgs_cc141d1_r2,local-gs-clean
+8,localgs,drjohnson,800,526,localgs_cc141d1_r2,local-gs-clean

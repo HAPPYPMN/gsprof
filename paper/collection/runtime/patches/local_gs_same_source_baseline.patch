@@ -1,0 +1,21 @@
+diff --git a/submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu b/submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu
+--- a/submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu
++++ b/submodules/diff-gaussian-rasterization/cuda_rasterizer/forward.cu
+@@ -900,7 +900,7 @@ void FORWARD::render(
+ 	dim3 grid_dim((W + BLOCK_X - 1) / BLOCK_X, (H + BLOCK_Y - 1) / BLOCK_Y, 1); // 鎭㈠涓?16
+ 	dim3 block_dim(BLOCK_X, BLOCK_Y/2, 1);                               // 淇濇寔 16x8
+ 
+-	renderCUDA_LOCAl_GS<NUM_CHANNELS> << <grid, block>> > (
++	renderCUDA<NUM_CHANNELS> << <grid, block>> > (
+ 		ranges,
+ 		point_list,
+ 		W, H,
+@@ -941,7 +941,7 @@ void FORWARD::preprocess(int P, int D, int M,
+ 	uint32_t* tiles_touched,
+ 	bool prefiltered)
+ {
+-	preprocessCUDA_Optimized<NUM_CHANNELS> << <(P + 255) / 256, 256 >> > (
++	preprocessCUDA<NUM_CHANNELS> << <(P + 255) / 256, 256 >> > (
+ 		P, D, M,
+ 		means3D,
+ 		scales,

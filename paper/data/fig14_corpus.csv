@@ -1,0 +1,18 @@
+corpus_id,paper,category,representation_size_or_count,workload_counters,stage_timing,end_to_end_time_or_fps,memory_or_traffic,power_or_energy,quality_metrics,joint_coverage
+A1,Hierarchical 3D Gaussians,Algorithm/representation,Reported,Reported,Unavailable,Reported,Reported,Unavailable,Reported,yes
+A2,Compressed 3D Gaussian Splatting,Algorithm/representation,Reported,Unavailable,Unavailable,Reported,Reported,Unavailable,Reported,no
+A3,PUP 3D-GS,Algorithm/representation,Reported,Unavailable,Unavailable,Reported,Reported,Unavailable,Reported,no
+A4,Speedy-Splat,Algorithm/representation,Reported,Reported,Unavailable,Reported,Reported,Unavailable,Reported,yes
+R1,Original 3DGS,GPU runtime,Reported,Reproduced,Reproduced,Reported,Reproduced,Unavailable,Reported,yes
+R2,gsplat,GPU runtime,N/A,Unavailable,Unavailable,Reported,Reported,Unavailable,Reported,no
+R3,FlashGS,GPU runtime,N/A,Reported,Reported,Reported,Unavailable,Unavailable,Reported,yes
+R4,Seele,GPU runtime,N/A,Reported,Reported,Reported,Reported,Unavailable,Reported,yes
+P1,GauRast,Existing-engine integration,N/A,Unavailable,Reported,Reported,Unavailable,Reported,N/A,no
+P2,Gaussian Blending Unit,Existing-engine integration,N/A,Reported,Reported,Reported,Reported,Reported,Reported,yes
+P4,Splatonic,Algorithm–architecture co-design,N/A,Reported,Reported,Reported,Reported,Reported,Reported,yes
+D1,GSCore,Dedicated accelerator,N/A,Reported,Reported,Reported,Reported,Reported,Reported,yes
+D2,GS-TG,Dedicated accelerator,N/A,Reported,Reported,Unavailable,Reported,Reported,N/A,no
+D3,FLICKER,Dedicated accelerator,Unavailable,Reported,Reported,Unavailable,Reported,Reported,Reported,no
+D4,129FPS Full-HD,Dedicated accelerator,Reported,Reported,Unavailable,Reported,Reported,Reported,Reported,yes
+D5,GCC,Dedicated accelerator,N/A,Reported,Reported,Reported,Reported,Reported,Reported,yes
+D6,Neo,Dedicated accelerator,N/A,Reported,Reported,Reported,Reported,Reported,Reported,yes

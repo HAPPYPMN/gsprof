@@ -1,0 +1,56 @@
+{
+  "backend": "stopthepop",
+  "classification": "same-model renderer-only",
+  "commit": "859b11bde9195e19a1c40536e1ab16765b64b365",
+  "configuration": {
+    "culling_settings": {
+      "hierarchical_4x4_culling": false,
+      "rect_bounding": false,
+      "tight_opacity_bounding": false,
+      "tile_based_culling": false
+    },
+    "load_balancing": false,
+    "proper_ewa_scaling": false,
+    "sort_settings": {
+      "queue_sizes": {
+        "per_pixel": 4,
+        "tile_2x2": 8,
+        "tile_4x4": 64
+      },
+      "sort_mode": 0,
+      "sort_order": 0
+    }
+  },
+  "cuda": "11.8",
+  "device": "NVIDIA GeForce RTX 3090",
+  "extension_commit": "embedded StopThePop rasterizer",
+  "field_semantics": {
+    "active_count": "count(radii>0)",
+    "pair_count": "actual materialized Gaussian-tile items = C++ num_rendered"
+  },
+  "model": "/data/peiminnan/gaussian-splatting/output/truck",
+  "raw_timing_rows_expected": 4,
+  "repeat_count_per_view": 1,
+  "resolution": [
+    800,
+    446
+  ],
+  "source": "/data/peiminnan/gaussian-splatting/data/truck",
+  "stored_bytes": 630225580,
+  "timing_boundary": "each repeat independently: wall_start; cuda_start.record; render; cuda_end.record; cuda.synchronize; wall_end",
+  "torch": "2.1.1+cu118",
+  "unavailable": [
+    "evaluated_contributions",
+    "blended_contributions",
+    "sort_time",
+    "dram_bytes_ncu_permission_blocked"
+  ],
+  "view_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "warmup_count": 5,
+  "warmup_excluded_from_raw": true
+}

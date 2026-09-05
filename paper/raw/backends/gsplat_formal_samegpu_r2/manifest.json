@@ -1,0 +1,37 @@
+{
+  "backend": "gsplat",
+  "classification": "same-model renderer-only",
+  "commit": "937e29912570c372bed6747a5c9bf85fed877bae",
+  "cuda": "11.8",
+  "device": "NVIDIA GeForce RTX 3090",
+  "extension_commit": "gsplat internal CUDA extension at same commit",
+  "field_semantics": {
+    "active_count": "packed projected/processed entries = len(meta.gaussian_ids); not asserted identical to radii-active set",
+    "pair_count": "actual materialized intersections = len(meta.isect_ids)"
+  },
+  "model": "/data/peiminnan/gaussian-splatting/output/truck",
+  "raw_timing_rows_expected": 120,
+  "repeat_count_per_view": 30,
+  "resolution": [
+    800,
+    446
+  ],
+  "source": "/data/peiminnan/gaussian-splatting/data/truck",
+  "stored_bytes": 630225580,
+  "timing_boundary": "each repeat independently: wall_start; cuda_start.record; render; cuda_end.record; cuda.synchronize; wall_end",
+  "torch": "2.6.0+cu118",
+  "unavailable": [
+    "evaluated_contributions",
+    "blended_contributions",
+    "sort_time",
+    "dram_bytes_ncu_permission_blocked"
+  ],
+  "view_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "warmup_count": 5,
+  "warmup_excluded_from_raw": true
+}

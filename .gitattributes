@@ -7,4 +7,5 @@
 *.ps1 text eol=lf
 *.png binary
 *.pdf binary
-
+# Preserve exact archived measurement/source bytes and their SHA-256 identities.
+paper/** -text -whitespace

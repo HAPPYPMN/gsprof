@@ -39,7 +39,10 @@ absolute measurements. Empty fields represent unavailable measurements.
 
 Important field semantics:
 
-- `n_active` follows the activity definition recorded by the backend;
+- `n_active` follows the activity definition recorded by the backend. In the
+  published controlled profiles it is the post-projection, pair-producing
+  Gaussian set, not the inputs submitted to Projection; exact observation
+  sites are in [COUNTERS.md](../paper/COUNTERS.md);
 - `n_pair` counts materialized Gaussian--tile records;
 - `projection_ms`, `sorting_ms`, `blending_ms`, and `backward_ms` use the stage
   mapping recorded in `stage_timing_scope`;
@@ -58,8 +61,8 @@ Important field semantics:
 | `*_p95_ms` | Linear-interpolated 95th percentile at index `(n-1)*0.95`, after each repetition's stage sum |
 | `timing_aggregation`, `raw_timing_source` | Reduction order and source of repetitions or launch records |
 | `ncu_projection_ms`, `ncu_sorting_ms`, `ncu_blending_ms` | Sum of recognized replay kernels for the named stage; excludes joint/unassigned kernels and launch gaps, not full-stage elapsed timing |
-| `ncu_projection_sorting_joint_ms` | Fused FlashGS preprocessing plus record materialization; no estimated split |
-| `ncu_unassigned_ms` | All unassigned replay helpers, including ambiguous gsplat scan symbols |
+| `ncu_projection_sorting_joint_ms` | Fused preprocessing plus association work (FlashGS and Faster-GS in the paper bundle); no estimated split |
+| `ncu_unassigned_ms` | Unassigned replay helpers; the paper bundle uses the source-informed, per-launch `canonical_kernel_mapping.csv`, while the legacy name-only adapter leaves ambiguous helpers unassigned |
 | `ncu_sort_kernel_ms` | Radix-sort replay kernels only; subset of `ncu_sorting_ms`, never added again |
 | `ncu_kernel_sum_ms` | Sum of disjoint replay buckets; never used as Forward latency |
 

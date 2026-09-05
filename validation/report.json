@@ -1,54 +1,11 @@
 {
-  "backend_views": 20,
-  "matched_aggregates": 5,
-  "matched_conditions": 98,
-  "max_sorting_median_difference_ms": 0.0028160512447357178,
-  "ncu_launches": 444,
-  "original_forward_medians_preserved": true,
-  "raw_repetitions": 9600,
-  "raw_sources_unchanged": true,
+  "status": "pass",
+  "backend_views": 24,
+  "backend_repeats": 720,
+  "ncu_launches": 532,
   "reference_views": 320,
-  "schema_version": "3.0",
-  "sorting_median_differs_from_component_median_sum_views": 319,
-  "source_sha256": {
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/analysis/VIEW_LEVEL_COMBINED.csv": "d77e34851d30c5f1acf41c6efe1b6fcd7a00a2fc55f59716b2578722a1714288",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/base_bicycle_30k_800_t16/timing_raw.csv": "a253c721c02c7d3e7d9a33c6b7dedfef51628706451e7c3318a804b31cda9b53",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/base_bonsai_30k_800_t16/timing_raw.csv": "b39d0c25d9483ac0f0aa987df0dc3819c7205a2b2238f75865e793016eb9530c",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/base_drjohnson_30k_800_t16/timing_raw.csv": "4b5a5a570d87be0d2b3b9258b37d76c7d0f2d10142bb663825a756f6ab9f37b1",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/base_truck_30k_800_t16/timing_raw.csv": "7f9b9370a3938ee43b96fd066603b639db0723df4aea0b56ee7709bc65e9b7cf",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/res_bicycle_30k_1600_t16/timing_raw.csv": "919231f5a6f5402619a1c62327fa17cbe6b892a5cee8289e4e5d55a6e62dc332",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/res_bonsai_30k_1600_t16/timing_raw.csv": "e3fc1fca64a35c8a2b678b9ea60b91a817d01b42acde8788e30f52d2d6a1f1b6",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/res_drjohnson_30k_1332_t16/timing_raw.csv": "80a851959e8b81c6ffff575093f5243cd502bd6980aff9c15b43e54f83fe9f80",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/res_truck_30k_979_t16/timing_raw.csv": "602d2e50f4ef7aecf4e578e6a9541841e3ffb13c335641e6b1ae78be2d4ca427",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/size_bicycle_7k_800_t16/timing_raw.csv": "aa25b7349b20b4f64d671fc5298224df3971c493c6c6e688c7b98dae1e48658c",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/size_bonsai_7k_800_t16/timing_raw.csv": "c5f4432d4650b57cc84df732246ada58a9c994e9ef2d29acf6b73b3bb4986e1f",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/size_drjohnson_7k_800_t16/timing_raw.csv": "70c500646976e95bc3f6592f0bd16ee300dbfeeb81135d078e973165eb2cfc66",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/size_truck_7k_800_t16/timing_raw.csv": "2cb164b944e8ff75a7b4dae40227ca0ab8af4952ab8928b145ebd15cb1865c0f",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/tile_bicycle_30k_800_t32/timing_raw.csv": "cc20de72307dfcfcf788ba1e41282dabe8808b58287386b12e70fed4f9b1f2c7",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/tile_bicycle_30k_800_t8/timing_raw.csv": "4965f934d5c0f0a6dfc7a423a34ff87d8fb493f1b543301f7753217c3f2ce1b3",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/tile_bonsai_30k_800_t32/timing_raw.csv": "4c12a01974990b249e012b0ff6ffcb30212a5c4517f5e662ce9bbdbb158bac25",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/tile_bonsai_30k_800_t8/timing_raw.csv": "4ca1c1ffeb0eb51209f1f840cdc91b1bd7b1f383235ba0d7cb4366e98f8911b2",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/tile_drjohnson_30k_800_t32/timing_raw.csv": "0425c757e8f59dddac2e5f931399aa62b6235eefdbb8413b719af45e71edb084",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/tile_drjohnson_30k_800_t8/timing_raw.csv": "e294d04bc58a26b01c2c440e71ae6780e1d222e7adb442d088128d18cf45483f",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/tile_truck_30k_800_t32/timing_raw.csv": "73b51b03d61bc999c0311b4ccb7c2e2481a31e9e0b1a40a479f1f456e962fe25",
-    "experiments/3dgs_workload_validation/results/pilot_e0_20260805/profiles/tile_truck_30k_800_t8/timing_raw.csv": "fec9c246f54ce7ffdac20de95aee88e295d725e6164258a7ba2f04a29f08015f",
-    "experiments/fig8_same_input_backends/derived/ncu_kernel_raw_normalized.csv": "c633795af486f99123a79ff10e8be64a7830e4487051c1bfab379b5f6b0e1777",
-    "experiments/fig8_same_input_backends/derived/unified_per_view.csv": "09c36e043ecd6ed6e8ec823791f362bedf8e49624dc7bbe79db5fa879fb8d3bc",
-    "experiments/gpu_runtime_profiling/runtime_synthesis/data/runtime_synthesis_condition_level.csv": "4f0329334819abbe1c5bebb0226b5690a118e0d5f2a38bbbae5aa8ab8113a4fc"
-  },
-  "stage_partition": {
-    "blending": [
-      "raster_ms"
-    ],
-    "projection": [
-      "preprocess_ms"
-    ],
-    "sorting": [
-      "pair_scan_ms",
-      "pair_materialize_ms",
-      "sort_ms",
-      "range_ms"
-    ]
-  },
-  "status": "pass"
+  "reference_repeats": 9600,
+  "matched_conditions": 106,
+  "matched_aggregates": 6,
+  "coverage_rows": 62
 }

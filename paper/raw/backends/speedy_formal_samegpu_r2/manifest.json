@@ -1,0 +1,38 @@
+{
+  "backend": "speedy_splat",
+  "classification": "same-model renderer-only",
+  "commit": "34c45c6d9b8bd6110231864f2f358b6d3abbf73d",
+  "cuda": "11.8",
+  "device": "NVIDIA GeForce RTX 3090",
+  "extension_commit": "embedded Speedy-Splat rasterizer",
+  "field_semantics": {
+    "active_count": "count(radii>0)",
+    "pair_count": "actual materialized Gaussian-tile items = C++ num_rendered",
+    "repository_forward_timer": "not used for raw protocol"
+  },
+  "model": "/data/peiminnan/gaussian-splatting/output/truck",
+  "raw_timing_rows_expected": 120,
+  "repeat_count_per_view": 30,
+  "resolution": [
+    800,
+    446
+  ],
+  "source": "/data/peiminnan/gaussian-splatting/data/truck",
+  "stored_bytes": 630225580,
+  "timing_boundary": "each repeat independently: wall_start; cuda_start.record; render; cuda_end.record; cuda.synchronize; wall_end",
+  "torch": "2.1.1+cu118",
+  "unavailable": [
+    "evaluated_contributions",
+    "blended_contributions",
+    "sort_time",
+    "dram_bytes_ncu_permission_blocked"
+  ],
+  "view_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "warmup_count": 5,
+  "warmup_excluded_from_raw": true
+}

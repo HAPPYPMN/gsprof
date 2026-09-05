@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "backend_views": 24,
+  "backend_repeats": 720,
+  "ncu_launches": 532,
+  "reference_views": 320,
+  "reference_repeats": 9600,
+  "matched_conditions": 106,
+  "matched_aggregates": 6,
+  "coverage_rows": 62
+}

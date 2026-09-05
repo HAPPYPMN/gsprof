@@ -1,0 +1,6 @@
+backend,repository_commit,production_state,n_active_source,n_pair_source,stage_source,quality_gate,important_boundary
+Graphdeco official,2eee0e26d2d5fd00ec462df47752223952f6bf4e,pass,count(radii > 0) validated against instrumented active flag,C++ num_rendered validated against instrumented pair sum,NCU kernel mapping plus independent six-stage instrumented validation,pass,official renderer reference
+gsplat,937e29912570c372bed6747a5c9bf85fed877bae,pass,count(meta.tiles_per_gauss > 0),len(meta.isect_ids),NCU kernel mapping,pass,packed high-level API includes projection and auxiliary Torch kernels
+FlashGS,cdfc4e4002318423eda356eed02df8e01fa32cb6,pass,unique Gaussian IDs in values_unsorted[:N_pair],official curr_offset,NCU kernel mapping and native preprocess/sort/render event checks,pass,upstream 800x446 empty-tile out-of-bounds write fixed by recorded bounds patch
+StopThePop,859b11bde9195e19a1c40536e1ab16765b64b365,pass,count(radii > 0),C++ num_rendered,NCU kernel mapping,pass,GLOBAL/vanilla renderer only; hierarchical mode is not evaluated
+Speedy-Splat,34c45c6d9b8bd6110231864f2f358b6d3abbf73d,pass,count(radii > 0),C++ num_rendered,NCU kernel mapping,pass,fixed Graphdeco PLY tests the rasterizer and not Speedy-Splat's sparse training representation

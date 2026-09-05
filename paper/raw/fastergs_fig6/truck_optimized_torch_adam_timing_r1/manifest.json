@@ -1,0 +1,245 @@
+{
+  "args": {
+    "scene": "truck",
+    "variant": "optimized_torch_adam",
+    "views": "0,1,2,3",
+    "repeats": 30,
+    "warmup": 5,
+    "output": "/data/peiminnan/gsprof-new-baselines-20260905/fastergs/results/truck_optimized_torch_adam_timing_r1",
+    "ncu_stage": null,
+    "width": 800
+  },
+  "source_commit": "7ebae160fa1bc388f082bd4ec74316de6dd9992a",
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.1.1+cu118",
+  "cuda": "11.8",
+  "ply": "/data/peiminnan/gaussian-splatting/output/truck/point_cloud/iteration_30000/point_cloud.ply",
+  "ply_sha256": "65ecf4058135a030cddd2198326f67172a4101344b0b54a3fa370cf45ea9688c",
+  "settings": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "checks": [
+    {
+      "scene": "truck",
+      "variant": "optimized_torch_adam",
+      "view": 0,
+      "image": "000001",
+      "width": 800,
+      "height": 446,
+      "gaussians": 2541226,
+      "pairs": 1764182,
+      "mse": 0.002236377215012908,
+      "psnr_db": 26.504549411337067,
+      "render_sha256_u8": "1c0644872480646f66a5d4bb6238ee1d10f51c9eab77123c64c04265bf80ecfa",
+      "gt_sha256_u8": "9b75221aeff90e15009cf977904d1826f50685a7c343eb17967f65495c56e219",
+      "reference_psnr_db": 26.50738122503361,
+      "reference_max_abs": 0.046962589025497437,
+      "reference_rmse": 0.0005776772741228342,
+      "reference_ssim": 0.918748140335083,
+      "ssim": 0.9188030958175659,
+      "loss": 0.037523455917835236,
+      "peak_allocated_mib": 3967.14990234375,
+      "grad_stats": [
+        {
+          "finite": true,
+          "l2": 0.03270656242966652,
+          "max_abs": 0.004818111192435026
+        },
+        {
+          "finite": true,
+          "l2": 0.0012291320599615574,
+          "max_abs": 0.00024191051488742232
+        },
+        {
+          "finite": true,
+          "l2": 0.004760407842695713,
+          "max_abs": 0.0004657460667658597
+        },
+        {
+          "finite": true,
+          "l2": 0.001180315506644547,
+          "max_abs": 0.0006891286466270685
+        },
+        {
+          "finite": true,
+          "l2": 0.005688325501978397,
+          "max_abs": 0.002136682625859976
+        },
+        {
+          "finite": true,
+          "l2": 0.01120936218649149,
+          "max_abs": 0.005605495069175959
+        }
+      ]
+    },
+    {
+      "scene": "truck",
+      "variant": "optimized_torch_adam",
+      "view": 1,
+      "image": "000009",
+      "width": 800,
+      "height": 446,
+      "gaussians": 2541226,
+      "pairs": 1747372,
+      "mse": 0.0024716462939977646,
+      "psnr_db": 26.070136790346208,
+      "render_sha256_u8": "50653d50dd7201550aff6a11a4e53c4f7ad1e7913d46bfeb75501e50bb907dce",
+      "gt_sha256_u8": "1194d1f974d1445c6ca0a32902f62db065f52b0cab74cdca74f4ecfd75ef81e9",
+      "reference_psnr_db": 26.073144367288542,
+      "reference_max_abs": 0.07483682036399841,
+      "reference_rmse": 0.0005348442937247455,
+      "reference_ssim": 0.9090855717658997,
+      "ssim": 0.9091437458992004,
+      "loss": 0.041302796453237534,
+      "peak_allocated_mib": 4003.798828125,
+      "grad_stats": [
+        {
+          "finite": true,
+          "l2": 0.03494173288345337,
+          "max_abs": 0.005335900466889143
+        },
+        {
+          "finite": true,
+          "l2": 0.001070509315468371,
+          "max_abs": 0.00018741172971203923
+        },
+        {
+          "finite": true,
+          "l2": 0.004146064631640911,
+          "max_abs": 0.0003781949926633388
+        },
+        {
+          "finite": true,
+          "l2": 0.0008537460817024112,
+          "max_abs": 0.0005413030157797039
+        },
+        {
+          "finite": true,
+          "l2": 0.005364616401493549,
+          "max_abs": 0.0022833500988781452
+        },
+        {
+          "finite": true,
+          "l2": 0.010468416847288609,
+          "max_abs": 0.004379374906420708
+        }
+      ]
+    },
+    {
+      "scene": "truck",
+      "variant": "optimized_torch_adam",
+      "view": 2,
+      "image": "000017",
+      "width": 800,
+      "height": 446,
+      "gaussians": 2541226,
+      "pairs": 1699451,
+      "mse": 0.0028139653149992228,
+      "psnr_db": 25.506812599919904,
+      "render_sha256_u8": "0f1b76ae7befcf76a1bcf3a10f34a7811b69f4ef688ad0ab60dbad49906b9845",
+      "gt_sha256_u8": "901f4953c103a8d352ac9f1f449298cfd4c5d12c389c67d9648c98d0a712b3a9",
+      "reference_psnr_db": 25.507275454659894,
+      "reference_max_abs": 0.07960185408592224,
+      "reference_rmse": 0.0004185639845672995,
+      "reference_ssim": 0.8876727819442749,
+      "ssim": 0.887717068195343,
+      "loss": 0.047948598861694336,
+      "peak_allocated_mib": 3997.6005859375,
+      "grad_stats": [
+        {
+          "finite": true,
+          "l2": 0.055087748914957047,
+          "max_abs": 0.02070917934179306
+        },
+        {
+          "finite": true,
+          "l2": 0.0008095636731013656,
+          "max_abs": 0.00022304360754787922
+        },
+        {
+          "finite": true,
+          "l2": 0.0031354264356195927,
+          "max_abs": 0.00043013194226659834
+        },
+        {
+          "finite": true,
+          "l2": 0.0007247270550578833,
+          "max_abs": 0.00027277780463919044
+        },
+        {
+          "finite": true,
+          "l2": 0.002263563685119152,
+          "max_abs": 0.0009479025611653924
+        },
+        {
+          "finite": true,
+          "l2": 0.005388610064983368,
+          "max_abs": 0.001309206010773778
+        }
+      ]
+    },
+    {
+      "scene": "truck",
+      "variant": "optimized_torch_adam",
+      "view": 3,
+      "image": "000025",
+      "width": 800,
+      "height": 446,
+      "gaussians": 2541226,
+      "pairs": 1111680,
+      "mse": 0.002745332894846797,
+      "psnr_db": 25.61404986139489,
+      "render_sha256_u8": "54c2a4af7996d204ab6db4e9ad2af13a6fb618d032b06e02b947ccf244497117",
+      "gt_sha256_u8": "73edcfc9f065cfc2b1c17b0e6da5ce01540bc4241f2301bb88d6089dae1e70ad",
+      "reference_psnr_db": 25.612738091193318,
+      "reference_max_abs": 0.03280794620513916,
+      "reference_rmse": 0.00044780023745261133,
+      "reference_ssim": 0.880823016166687,
+      "ssim": 0.8808876276016235,
+      "loss": 0.047599829733371735,
+      "peak_allocated_mib": 3918.787109375,
+      "grad_stats": [
+        {
+          "finite": true,
+          "l2": 0.07098343223333359,
+          "max_abs": 0.01602207124233246
+        },
+        {
+          "finite": true,
+          "l2": 0.0013932158472016454,
+          "max_abs": 0.00045143673196434975
+        },
+        {
+          "finite": true,
+          "l2": 0.0053959013894200325,
+          "max_abs": 0.0007893451256677508
+        },
+        {
+          "finite": true,
+          "l2": 0.0008542761206626892,
+          "max_abs": 0.0003946568467654288
+        },
+        {
+          "finite": true,
+          "l2": 0.0025643068365752697,
+          "max_abs": 0.0007403159397654235
+        },
+        {
+          "finite": true,
+          "l2": 0.007461932487785816,
+          "max_abs": 0.001826440915465355
+        }
+      ]
+    }
+  ],
+  "boundary": "fixed-checkpoint replay: independent full forward; Forward + 0.8 L1/0.2 DSSIM + Backward + Adam. Restore excluded. No densification/pruning/data-loading; no convergence claim.",
+  "optimizer": "torch.optim.Adam default foreach=None, fused=None",
+  "optimizer_state": "allocated arrays reset to zero moments/step before every repeat; identical checkpoint restored; first-update arithmetic without allocation",
+  "ncu_timing_not_for_speedup": false
+}

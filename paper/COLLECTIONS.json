@@ -1,0 +1,17 @@
+{
+  "reference": {
+    "repository": "https://github.com/HAPPYPMN/3DGS-Arch",
+    "commit": "d795607a0495056046a802e4f89f9f9caba67fe9",
+    "loader_path": "Hardaware/Simulator",
+    "instrumentation": "paper/collection/reference/instrumented_tile{8,12,16,24,32}",
+    "original_hashes": "paper/raw/reference/profiles/*/manifest.json"
+  },
+  "Local-GS": {
+    "repository": "https://github.com/tilaba/Local-GS",
+    "commit": "cc141d1ab32c3aafe436b0ae312a4819d0e3601b",
+    "baseline_transform": "paper/collection/runtime/make_localgs_same_source_baseline.py",
+    "counter_patches": "paper/collection/runtime/patches",
+    "environment": "paper/collection/runtime/environment_20260831.txt"
+  },
+  "six_backends": "paper/BACKENDS.json"
+}

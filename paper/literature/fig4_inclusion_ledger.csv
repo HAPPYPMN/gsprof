@@ -1,0 +1,9 @@
+item,panel,decision,reason
+Compressed3DGS,a,excluded,storage and FPS endpoints splice Mip-NeRF360 aggregate with Bicycle/Bonsai
+LightGaussian,b,pending/excluded,count and speed endpoints do not form the required matched identity
+FLoD selective 5/4/3 and 4/3/2,c,included-separate-quality-marker,same-source matched endpoints; delta PSNR -0.42/-1.27 dB is encoded separately from marker fill
+FLoD selective 3/2/1,c,excluded,delta PSNR -3.68 dB
+FLoD Table 4 SmallCity,c,excluded,#G is max-view while FPS is an average
+MetaSapiens digitization,c,excluded,approximate extraction; no exact matched endpoint
+Hierarchical tau2/tau3,c,contextual-hollow,full-path matched quality is not reported; tau1 is not vanilla 3DGS
+AdRGS-Full,d,excluded,retrained model identity differs

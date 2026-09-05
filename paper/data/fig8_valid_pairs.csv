@@ -1,0 +1,5 @@
+method,local_scope,broader_scope,local_speedup,broader_speedup,platform,evidence_ids
+DISTWAR,gradient-computation kernel,entire differentiable rendering pipeline,2.44,1.41,NVIDIA RTX 4090,E-DIST-LOCAL;E-DIST-E2E
+DHR,backward rasterization,forward plus backward end-to-end,3.19,3.07,Paper evaluation GPU,E-DHR-LOCAL;E-DHR-E2E
+REACT3D-GPU,backward-rendering stage,GPU end-to-end mapping FPS,4.24,1.41,NVIDIA Jetson AGX Orin,E-REACT-GPU-LOCAL;E-REACT-GPU-E2E
+GauRast,Gaussian rasterization stage,original 3DGS end-to-end runtime,23.0,6.0,Jetson Orin NX plus modeled enhanced rasterizer,E-GAURAST-LOCAL;E-GAURAST-E2E

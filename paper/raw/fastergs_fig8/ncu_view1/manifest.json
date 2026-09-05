@@ -1,0 +1,37 @@
+{
+  "commit": "7ebae160fa1bc388f082bd4ec74316de6dd9992a",
+  "flags": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "morton": false,
+  "split_sh": false,
+  "boundary": "Native C++ forward with native inputs, concatenated SH and camera tensors prepared before timing. Fused activations remain inside native call. No Python activation/SH preparation, loss, backward, optimizer or I/O inside capture.",
+  "counts": "Final materialized pair buffer: ushort keys; final uint primitive-index buffer selected by returned selector; unique IDs = N_active. No extra counting CUDA kernels inside timed/NCU range.",
+  "ncu": true,
+  "warmup": 5,
+  "repeats": 1,
+  "views": [
+    {
+      "backend": "Faster-GS",
+      "view": 1,
+      "image_name": "000009",
+      "n_active": 953617,
+      "n_pair": 1747372,
+      "selector": 0,
+      "width": 800,
+      "height": 446
+    }
+  ],
+  "ply_sha256": "65ecf4058135a030cddd2198326f67172a4101344b0b54a3fa370cf45ea9688c",
+  "cameras_sha256": "802e9eb9ee7deb034309baecca6d7de2a02b0cb70897a06bdb9ae36ba5bfd5c6",
+  "script_sha256": "5afc419a591b0ac906bae389b20430fb25e3589b763a7232c823ca8b03926ab8",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch": "2.1.1+cu118",
+  "cuda": "11.8"
+}

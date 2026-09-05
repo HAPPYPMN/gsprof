@@ -1,0 +1,13 @@
+run_id,scene,iteration,width,height,tile
+runtime_bicycle_30k_800_t8,bicycle,30000,800,532,8
+runtime_bicycle_30k_800_t16,bicycle,30000,800,532,16
+runtime_bicycle_30k_800_t32,bicycle,30000,800,532,32
+runtime_bonsai_30k_800_t8,bonsai,30000,800,533,8
+runtime_bonsai_30k_800_t16,bonsai,30000,800,533,16
+runtime_bonsai_30k_800_t32,bonsai,30000,800,533,32
+runtime_truck_30k_800_t8,truck,30000,800,446,8
+runtime_truck_30k_800_t16,truck,30000,800,446,16
+runtime_truck_30k_800_t32,truck,30000,800,446,32
+runtime_drjohnson_30k_800_t8,drjohnson,30000,800,526,8
+runtime_drjohnson_30k_800_t16,drjohnson,30000,800,526,16
+runtime_drjohnson_30k_800_t32,drjohnson,30000,800,526,32

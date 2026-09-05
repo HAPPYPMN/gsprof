@@ -1,0 +1,14 @@
+run_id,status,start_utc,end_utc
+localgs_01_baseline_pre_bicycle,ok,2026-08-30T17:23:53Z,2026-08-30T17:24:17Z
+localgs_02_baseline_pre_bonsai,ok,2026-08-30T17:24:17Z,2026-08-30T17:24:27Z
+localgs_03_baseline_pre_truck,ok,2026-08-30T17:24:27Z,2026-08-30T17:24:37Z
+localgs_04_baseline_pre_drjohnson,ok,2026-08-30T17:24:37Z,2026-08-30T17:24:48Z
+localgs_05_localgs_optimized_bicycle,ok,2026-08-30T17:24:48Z,2026-08-30T17:25:11Z
+localgs_06_localgs_optimized_bonsai,ok,2026-08-30T17:25:11Z,2026-08-30T17:25:21Z
+localgs_07_localgs_optimized_truck,ok,2026-08-30T17:25:21Z,2026-08-30T17:25:30Z
+localgs_08_localgs_optimized_drjohnson,ok,2026-08-30T17:25:30Z,2026-08-30T17:25:40Z
+localgs_09_baseline_post_bicycle,ok,2026-08-30T17:25:40Z,2026-08-30T17:26:03Z
+localgs_10_baseline_post_bonsai,ok,2026-08-30T17:26:03Z,2026-08-30T17:26:13Z
+localgs_11_baseline_post_truck,ok,2026-08-30T17:26:13Z,2026-08-30T17:26:22Z
+localgs_12_baseline_post_drjohnson,ok,2026-08-30T17:26:22Z,2026-08-30T17:26:32Z
+localgs_00___,failed,2026-08-30T17:26:32Z,2026-08-30T17:26:32Z

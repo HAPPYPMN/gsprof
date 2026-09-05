@@ -12,17 +12,20 @@ GSProf 是一个轻量的 3D Gaussian Splatting profiling 数据交换与分析�
 
 ## 工作负载与阶段定义
 
-GSProf 统一使用四个阶段：
+GSProf 保留三个前向阶段：
 
-1. **Projection（投影）**：将活跃 Gaussian 投影到屏幕空间，并生成
-   Gaussian--tile association；
-2. **Sorting（排序）**：对 association 排序并形成图块消费的区间；
-3. **Blending（混合）**：执行逐像素 Gaussian 求值和 alpha compositing；
-4. **Backward（反向传播）**：在训练或在线优化中传播并聚合梯度。
+1. **Projection（投影）**：可见性检查、投影、属性与 footprint 计算；
+2. **Sorting（排序）**：association prefix scan、records/key 生成、排序和 tile range 构建；
+3. **Blending（混合）**：候选遍历、response/alpha 计算、贡献检查、颜色累积和提前终止。
 
-`Forward` 表示完整的 Projection--Sorting--Blending 路径。Association
-generation 是 Projection 内的操作；list/task organization 是实现机制，
-不是额外阶段。
+`Backward` 仅包含梯度计算与归约；optimizer、densification 和 pruning 属于
+`Update`。`Forward` 使用完整渲染调用的独立计时，不由阶段中位数相加得到。
+
+Reference renderer 的 `pair_scan` 和 `pair_materialize` 均计入 Sorting。
+有逐次记录时，先在每次重复内求阶段总时间，再计算中位数与 p95。
+只有操作中位数时，Sorting 中位数保持不可用，操作中位数之和另列字段。
+单独 sorting kernel 时间不能当作完整 Sorting 时间。融合 kernel 保留联合范围，
+不估算分摊。NCU replay 的 `ncu_*` 字段与正常运行阶段和 Forward 计时分开。
 
 工作负载计数包括 `N_resident`、`N_active`、`N_pair`、`N_candidate`、
 `N_eval` 和 `N_blend`。不可用指标保持为空，不以零替代。
@@ -59,6 +62,16 @@ python -m gsprof demo --repo-root ../.. --output-dir build/demo
 该命令生成 340 条 profile 记录、98 条 matched condition、5 条聚合结果和
 输入路径报告。每条记录保留来源类型与定位信息；matched 记录同时保留输入、
 baseline、optimized 配置和计时范围。
+
+Reference 原始计时自动从输入目录旁的 `../profiles/RUN_ID/timing_raw.csv`
+读取，也可指定 `--timings-root`；NCU launch 明细默认读取输入旁的
+`ncu_kernel_raw_normalized.csv`，也可指定 `--kernels`。显式路径缺失时报错。
+
+v0.3.0 使用 schema 3.0，字段定义及迁移见 [ARCHITECTURE](docs/ARCHITECTURE.md)。
+运行 `python scripts/validate_real_records.py --repo-root ../..` 和
+`python scripts/plot_stage_validation.py` 重建仓库内的 `validation/` 与 `figures/`。
+原始测量文件只读，论文正文、数据和图表均不由这些脚本改写。
+绘图额外依赖可用 `python -m pip install -e ".[plots]"` 安装。
 
 仓库地址：<https://github.com/HAPPYPMN/gsprof>。
 

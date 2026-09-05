@@ -13,19 +13,26 @@ The package uses only the Python standard library.
 
 ## Workload and stage model
 
-GSProf follows four canonical execution stages:
+GSProf retains three forward stages:
 
-1. **Projection** transforms active Gaussians into screen space and emits
-   Gaussian--tile associations.
-2. **Sorting** orders the associations and forms the ranges consumed by tiles.
-3. **Blending** evaluates Gaussian contributions at pixels and performs alpha
-   compositing.
-4. **Backward** propagates and accumulates gradients when training or online
-   optimization is enabled.
+1. **Projection** performs visibility checks, projection, attribute computation,
+   and footprint computation.
+2. **Sorting** performs association prefix scans, record/key generation,
+   ordering, and tile-range construction.
+3. **Blending** traverses candidates, computes response/alpha, checks
+   contributions, accumulates color, and applies early termination.
 
-`Forward` denotes the complete Projection--Sorting--Blending path. Association
-generation is an operation within Projection, while list or task organization
-is an implementation mechanism rather than an additional stage.
+`Backward` contains gradient computation and reduction. Optimizer steps,
+densification, and pruning belong to `Update`. `Forward` is independently timed
+around the complete rendering call. It is never the sum of stage medians.
+
+For the reference renderer, `pair_scan` and `pair_materialize` belong to Sorting.
+Each repetition is summed by stage **before** computing the median or p95.
+Without repetitions, the Sorting median stays unavailable; a separately named
+sum of component medians is retained. A sorting-kernel timer is not a complete
+Sorting-stage timer. Fused kernels retain their joint scope without allocation.
+NCU replay buckets use separate `ncu_*` fields, including joint and unassigned
+work; they never replace normal-run stage or Forward timings.
 
 The workload counters connect scene state to these stages:
 `N_resident`, `N_active`, `N_pair`, `N_candidate`, `N_eval`, and `N_blend`.
@@ -72,6 +79,32 @@ The command produces:
 
 Each record carries its source type and locator. Matched records also preserve
 the baseline, optimized configuration, input condition, and timing scope.
+
+`workload-3090` discovers `../profiles/RUN_ID/timing_raw.csv` relative to the
+input directory, or accepts `--timings-root`. `same-input-backends` discovers
+the adjacent `ncu_kernel_raw_normalized.csv`, or accepts `--kernels`.
+Explicit paths are required to exist. Existing measurements are read-only.
+
+## v0.3.0 validation and plots
+
+Schema 3.0 separates complete stage timing, sorting-kernel timing, and replay
+kernel buckets. See [field definitions and migration](docs/ARCHITECTURE.md).
+Rebuild the release statistics and standalone plots from existing records:
+
+```bash
+python scripts/validate_real_records.py --repo-root ../..
+python -m pip install -e ".[plots]"
+python scripts/plot_stage_validation.py
+```
+
+The validation checks repeat identities, exact operation partitioning, original
+Forward medians, NCU launch identities, and timing conservation. Results are
+stored under `validation/`; figures under `figures/`. These are repository
+artifacts; the accompanying manuscript's data and figures are not overwritten.
+
+![Reference stage timing](figures/reference_stage_timing.svg)
+
+![Separate NCU replay scopes](figures/backend_replay_scopes.svg)
 
 ## Repository layout
 

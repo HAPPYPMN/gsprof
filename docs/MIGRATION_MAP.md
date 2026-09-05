@@ -15,3 +15,9 @@ locks. GSProf provides the shared record format and adapter contract.
 Useful extensions include backend-specific adapter packages, public model and
 camera fixtures, exact per-tile array records, and additional Backward-stage
 measurements.
+
+v0.3.0 re-normalizes reference repetitions and per-launch NCU captures inside
+this repository. Native collectors and all original CSVs are preserved. The
+former `preprocess_binning` bucket is not Projection, and the old `sorting_ms`
+in the same-input source is a radix-sort kernel sum, not complete Sorting.
+See `ARCHITECTURE.md` for schema 3.0 fields and missing-record behavior.

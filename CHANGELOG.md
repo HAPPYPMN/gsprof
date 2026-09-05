@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.3.0
+
+- Keep Projection–Sorting–Blending as the three forward stages. Move reference
+  association scan and record materialization into Sorting; keep gradient work
+  in Backward and optimizer/density-control work in Update.
+- Compute complete reference stage median/p95 from per-repeat sums. Preserve
+  independent Forward timing and distinguish the native sort-only timer.
+- Introduce schema 3.0: distinguish complete stage timing, sums of component
+  medians, and replay kernel buckets. Leave unavailable stages empty.
+- Reclassify existing NCU launch records, including tile ranges in Sorting and
+  fused FlashGS preprocessing/materialization in a joint scope. Preserve
+  unassigned helpers and verify launch-duration conservation.
+- Add reproducible validation statistics and separate reference/replay plots
+  using 9,600 existing timing repetitions and 444 captured kernel launches.
+- Preserve original raw measurements, matched-condition arithmetic, and the
+  previous v0.2.0 release/tag. No renderer rerun or new performance claim.

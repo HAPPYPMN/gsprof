@@ -36,9 +36,9 @@ class NormalizerTests(unittest.TestCase):
             self.assertEqual(len(rows), 1)
             self.assertEqual(rows[0]["n_pair"], "")
             self.assertEqual(rows[0]["dram_total_bytes"], "150")
-            self.assertEqual(rows[0]["projection_ms"], "0.2")
-            self.assertEqual(rows[0]["sorting_ms"], "0.1")
-            self.assertEqual(rows[0]["blending_ms"], "1.0")
+            self.assertEqual(rows[0]["projection_ms"], "")
+            self.assertEqual(rows[0]["sorting_ms"], "")
+            self.assertEqual(rows[0]["blending_ms"], "")
             self.assertEqual(rows[0]["backward_ms"], "")
 
     def test_workload_maps_native_operations_to_canonical_stages(self) -> None:
@@ -56,8 +56,10 @@ class NormalizerTests(unittest.TestCase):
                 writer.writeheader()
                 writer.writerow(row)
             rows = workload_3090(path)
-            self.assertEqual(rows[0]["projection_ms"], "6.0")
-            self.assertEqual(rows[0]["sorting_ms"], "9.0")
+            self.assertEqual(rows[0]["projection_ms"], "1.0")
+            self.assertEqual(rows[0]["sorting_ms"], "")
+            self.assertEqual(rows[0]["sorting_component_medians_sum_ms"], "14.0")
+            self.assertEqual(rows[0]["sort_kernel_ms"], "4.0")
             self.assertEqual(rows[0]["blending_ms"], "6.0")
             self.assertEqual(rows[0]["backward_ms"], "")
 

@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
 
-SCHEMA_VERSION = "2.0"
+SCHEMA_VERSION = "3.0"
 MISSING_TOKENS = {"", "unavailable", "n/a", "na", "none", "null", "-"}
 EVIDENCE_TYPES = {"survey-reproduced", "paper-reported", "imported"}
 
@@ -27,6 +27,10 @@ PROFILE_FIELDS = [
     "kernel_count", "dram_read_bytes", "dram_write_bytes", "dram_total_bytes",
     "l2_bytes", "peak_allocated_bytes", "peak_reserved_bytes", "psnr",
     "ssim", "lpips", "source_locator", "notes",
+    "update_ms", "update_p95_ms", "sort_kernel_ms", "sort_kernel_p95_ms",
+    "sorting_component_medians_sum_ms", "timing_aggregation", "raw_timing_source",
+    "ncu_projection_ms", "ncu_sorting_ms", "ncu_blending_ms",
+    "ncu_projection_sorting_joint_ms", "ncu_unassigned_ms", "ncu_sort_kernel_ms",
 ]
 
 MATCHED_FIELDS = [
@@ -48,6 +52,10 @@ PROFILE_NUMERIC_FIELDS = {
     "backward_p95_ms", "e2e_p95_ms", "ncu_kernel_sum_ms", "kernel_count",
     "dram_read_bytes", "dram_write_bytes", "dram_total_bytes", "l2_bytes",
     "peak_allocated_bytes", "peak_reserved_bytes", "psnr", "ssim", "lpips",
+    "update_ms", "update_p95_ms", "sort_kernel_ms", "sort_kernel_p95_ms",
+    "sorting_component_medians_sum_ms", "ncu_projection_ms", "ncu_sorting_ms",
+    "ncu_blending_ms", "ncu_projection_sorting_joint_ms", "ncu_unassigned_ms",
+    "ncu_sort_kernel_ms",
 }
 PROFILE_MEASUREMENT_FIELDS = PROFILE_NUMERIC_FIELDS - {
     "checkpoint", "tile_width", "tile_height", "warmup_count", "repeat_count",

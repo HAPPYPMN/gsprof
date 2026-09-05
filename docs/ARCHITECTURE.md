@@ -17,17 +17,19 @@ small standard-library-only environment.
 
 ## Canonical stages
 
-The profile schema uses four stage names:
+The rendering path retains three stages; training adds Backward and Update:
 
 | Stage | Main computation | Representative work |
 |---|---|---|
-| Projection | 3D-to-2D transformation, visibility tests, association generation | `N_active`, `N_pair` |
-| Sorting | key generation, ordering, and tile-range construction | ordered Gaussian--tile records |
-| Blending | per-pixel Gaussian evaluation and alpha compositing | `N_candidate`, `N_eval`, `N_blend` |
-| Backward | gradient propagation and accumulation | gradients, optimizer and update state |
+| Projection | visibility checks, projection, attribute and footprint computation | `N_active`, footprints |
+| Sorting | association prefix scan, record/key generation, ordering, tile-range construction | `N_pair`, ordered Gaussian--tile records |
+| Blending | candidate traversal, response/alpha, contribution checks, color accumulation, early termination | `N_candidate`, `N_eval`, `N_blend` |
+| Backward | gradient computation and reduction | gradients |
+| Update | optimizer, densification, pruning | parameters and density-control state |
 
-Forward is the complete Projection--Sorting--Blending path. Association and
-organization remain operation or mechanism names.
+Forward is independently timed around the complete Projection--Sorting--Blending
+render call. It is not reconstructed by adding stage times. Association prefix
+scan and materialization are Sorting operations.
 
 ## `profile` schema
 
@@ -43,6 +45,41 @@ Important field semantics:
   mapping recorded in `stage_timing_scope`;
 - NCU kernel replay and normal-run end-to-end latency retain separate scopes;
 - quality and memory values retain the input record used for their measurement.
+
+### Schema 3.0 timing fields (milliseconds)
+
+| Field | Meaning |
+|---|---|
+| `projection_ms`, `sorting_ms`, `blending_ms` | Complete instrumented stage median; reference native operations partitioned exactly once |
+| `backward_ms`, `update_ms` | Separate gradient/reduction and optimizer/density-control medians, unavailable in the forward-only records |
+| `e2e_ms` | Independent complete-call median, with boundary in `timing_scope` |
+| `sort_kernel_ms` | Native sort-operation median; excludes scan, record generation, and ranges |
+| `sorting_component_medians_sum_ms` | Sum of four native operation medians, explicitly **not** a stage median |
+| `*_p95_ms` | Linear-interpolated 95th percentile at index `(n-1)*0.95`, after each repetition's stage sum |
+| `timing_aggregation`, `raw_timing_source` | Reduction order and source of repetitions or launch records |
+| `ncu_projection_ms`, `ncu_sorting_ms`, `ncu_blending_ms` | Sum of recognized replay kernels for the named stage; excludes joint/unassigned kernels and launch gaps, not full-stage elapsed timing |
+| `ncu_projection_sorting_joint_ms` | Fused FlashGS preprocessing plus record materialization; no estimated split |
+| `ncu_unassigned_ms` | All unassigned replay helpers, including ambiguous gsplat scan symbols |
+| `ncu_sort_kernel_ms` | Radix-sort replay kernels only; subset of `ncu_sorting_ms`, never added again |
+| `ncu_kernel_sum_ms` | Sum of disjoint replay buckets; never used as Forward latency |
+
+The reference partition is `Projection=preprocess`,
+`Sorting=pair_scan+pair_materialize+sort+range`, `Blending=raster`.
+With raw records the converter validates unique, contiguous repeat IDs and the
+reported repeat count, sums each stage per repeat, then takes its median/p95.
+It verifies the original independent Forward median and the raw stage sum.
+Without raw records the complete Sorting median/p95 remain empty.
+
+The same-input converter rebuilds replay buckets from each launch rather than
+relabeling the old preprocessing/binning and rasterization buckets. In
+particular, tile-range construction moves to Sorting. FlashGS preprocessing
+retains its joint scope. Unresolved helpers remain unassigned, without
+estimation. Every launch is counted once; raw names, totals, and sources survive
+in the validation evidence. Standalone normal-run stage fields remain empty.
+
+Schema 2.0 files are not silently reinterpreted as 3.0. Re-normalize their native
+inputs with v0.3.0; keep previous files for provenance. Package version and CSV
+schema version are distinct. Original operation summaries remain read-only.
 
 ## `matched` schema
 

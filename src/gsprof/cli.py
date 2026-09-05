@@ -75,6 +75,8 @@ def build_parser() -> argparse.ArgumentParser:
     normalize.add_argument("--kind", choices=tuple(NORMALIZERS), required=True)
     normalize.add_argument("--input", type=Path, required=True)
     normalize.add_argument("--output", type=Path, required=True)
+    normalize.add_argument("--timings-root", type=Path, help="reference profiles root containing RUN_ID/timing_raw.csv")
+    normalize.add_argument("--kernels", type=Path, help="normalized per-launch NCU CSV")
 
     aggregate = sub.add_parser("aggregate", help="aggregate canonical matched-condition records")
     aggregate.add_argument("--input", type=Path, required=True)
@@ -98,7 +100,7 @@ def main(argv: list[str] | None = None) -> None:
         if args.command == "validate":
             code = _report_validation(args.input, args.schema)
         elif args.command == "normalize":
-            schema, rows = normalize_file(args.kind, args.input, args.output)
+            schema, rows = normalize_file(args.kind, args.input, args.output, args.timings_root, args.kernels)
             print(json.dumps({"schema": schema, "rows": rows, "output": str(args.output)}, indent=2))
             code = _report_validation(args.output, schema)
         elif args.command == "aggregate":

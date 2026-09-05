@@ -13,6 +13,7 @@
   "collection/backends/analyze_results.py": "dfa19aaea80eb5fc6bcc56d07874983f35a5530bc32106e6ccf25c39b801257f",
   "collection/backends/BACKEND_MATRIX.csv": "c00d72cd64d31b4eef95bd13b810d3e8322081bfdc31192026c52928a168cc5c",
   "collection/backends/evaluate_quality.py": "d98acffffb163f48d2f71253ef616501bdf2f600ce25421e3a74390436ae0b71",
+  "collection/backends/patches/FlashGS-LICENSE": "77e04aa4436e083e904f52c0dca511524bc275cbd6f4669d22d9afcfda9dc283",
   "collection/backends/patches/flashgs_800x446_bounds.patch": "a43a6419d72a35135c9728de7bc23d10abd163238a1aef7c86ba790f115ed96f",
   "collection/backends/patches/flashgs_render_patched.cu": "0cff83bcf88abc98e3904c10412d26e5f66663ccbd850de723078711e836d125",
   "collection/backends/run_remote_ncu_all_views.sh": "af5afeebcc13b62c6538097e7739d302bbe0a91cc249e51c9e4dafc5debe53b8",

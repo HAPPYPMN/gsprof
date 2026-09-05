@@ -13,6 +13,8 @@ or derived collection code, research inputs or fonts.
   consult the commit-pinned repositories in `paper/BACKENDS.json`. They do not
   grant broader rights in an upstream work. Upstream repositories must be
   obtained separately for GPU recollection.
+- The modified FlashGS render source and bounds patch retain the original
+  InternLandMark MIT notice in `paper/collection/backends/patches/FlashGS-LICENSE`.
 - Dataset images, camera reconstruction files, pretrained model binaries,
   commercial fonts, CUDA/NCU binaries and full paper PDFs are not redistributed.
   Public acquisition sources and model fingerprints are in `paper/INPUTS.md`.

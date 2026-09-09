@@ -15,3 +15,16 @@ python scripts/rebuild_paper.py --output-dir build/paper
 意见6的公开材料见 [COVERAGE.md](paper/COVERAGE.md)：62篇逐篇证据编码、原文位置、适用性规则及各项 n/N。无需修改论文图9。复采依赖外部数据/模型及对应GPU环境；[COLLECT.md](paper/COLLECT.md) 提供说明。精确图像回归使用固定绘图库版本及 Calibri 字体。
 
 历史接口 `gsprof demo` 与 `validate_real_records.py` 仍用于旧的外部目录结构；当前稿件请使用上述新入口。旧 tag 保留，CSV schema 仍为3.0。
+
+## 引用
+
+如果本项目对您的研究有所帮助，请引用：
+
+```bibtex
+@article{pei2026splats,
+  title   = {From Splats to Silicon: Rethinking Computational Efficiency of 3DGS},
+  author  = {Pei, Minnan and Dong, Qiwei and Zhou, Yihan and Li, Gang and Zhu, Yuchen and Zhao, Wenju and Long, Zhongtian and Wang, Siting and Wang, Peisong and Cheng, Jian},
+  journal = {arXiv preprint arXiv:2609.06157},
+  year    = {2026}
+}
+```

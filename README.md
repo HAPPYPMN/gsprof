@@ -114,3 +114,16 @@ GSProf is available at <https://github.com/HAPPYPMN/gsprof>.
 
 GSProf is released under the [MIT License](LICENSE). Third-party software and
 data retain their original licenses and distribution terms.
+
+## Citation
+
+If you find this project useful in your research, please cite:
+
+```bibtex
+@article{pei2026splats,
+  title   = {From Splats to Silicon: Rethinking Computational Efficiency of 3DGS},
+  author  = {Pei, Minnan and Dong, Qiwei and Zhou, Yihan and Li, Gang and Zhu, Yuchen and Zhao, Wenju and Long, Zhongtian and Wang, Siting and Wang, Peisong and Cheng, Jian},
+  journal = {arXiv preprint arXiv:2609.06157},
+  year    = {2026}
+}
+```

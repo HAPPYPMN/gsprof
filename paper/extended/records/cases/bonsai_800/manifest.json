@@ -1,0 +1,33 @@
+{
+  "disk_bytes": 308716644,
+  "resident": 1244819,
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.6.0+cu118",
+  "cuda": "11.8",
+  "camera_anchors": [
+    0,
+    3,
+    6,
+    9,
+    12
+  ],
+  "args": {
+    "scene": "bonsai",
+    "width": 800,
+    "modes": "packed,dense,indexed,clip,clip_indexed",
+    "anchors": "0,3,6,9,12",
+    "steps": 24,
+    "sample": 12,
+    "warm": 12,
+    "reps": 3,
+    "seed": 467,
+    "counters": false
+  },
+  "photo_names": [
+    "DSCF5565",
+    "DSCF5589",
+    "DSCF5613",
+    "DSCF5637",
+    "DSCF5661"
+  ]
+}

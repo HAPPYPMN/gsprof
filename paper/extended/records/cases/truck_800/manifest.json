@@ -1,0 +1,33 @@
+{
+  "disk_bytes": 630225580,
+  "resident": 2541226,
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.6.0+cu118",
+  "cuda": "11.8",
+  "camera_anchors": [
+    0,
+    3,
+    6,
+    9,
+    12
+  ],
+  "args": {
+    "scene": "truck",
+    "width": 800,
+    "modes": "packed,dense,indexed,clip,clip_indexed",
+    "anchors": "0,3,6,9,12",
+    "steps": 24,
+    "sample": 12,
+    "warm": 12,
+    "reps": 3,
+    "seed": 467,
+    "counters": false
+  },
+  "photo_names": [
+    "000001",
+    "000025",
+    "000049",
+    "000073",
+    "000097"
+  ]
+}

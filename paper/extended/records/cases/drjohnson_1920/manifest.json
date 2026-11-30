@@ -1,0 +1,33 @@
+{
+  "disk_bytes": 844479476,
+  "resident": 3405153,
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.6.0+cu118",
+  "cuda": "11.8",
+  "camera_anchors": [
+    0,
+    3,
+    6,
+    9,
+    12
+  ],
+  "args": {
+    "scene": "drjohnson",
+    "width": 1920,
+    "modes": "packed,dense,indexed,clip,clip_indexed",
+    "anchors": "0,3,6,9,12",
+    "steps": 24,
+    "sample": 12,
+    "warm": 12,
+    "reps": 3,
+    "seed": 467,
+    "counters": false
+  },
+  "photo_names": [
+    "IMG_6292",
+    "IMG_6322",
+    "IMG_6349",
+    "IMG_6374",
+    "IMG_6401"
+  ]
+}

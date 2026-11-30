@@ -11,6 +11,21 @@ portable CSV contracts:
 
 The package uses only the Python standard library.
 
+## Quick start for the TVCG measurements (v0.5.0)
+
+```bash
+git clone --branch v0.5.0 https://github.com/HAPPYPMN/gsprof.git
+cd gsprof
+python -m pip install -e .
+gsprof analyze
+```
+
+The command runs on CPU with the Python standard library and writes
+`build/extended/sh3_layouts.csv` (Table 5), `frame_budgets.csv` (Table 6)
+and the supplement's trajectory, replay, codec, quality and near-plane
+analyses. Start with the [output guide](paper/extended/README.md).
+For a new GPU measurement, follow [collect one case](paper/extended/COLLECT.md).
+
 ## Workload and stage model
 
 GSProf retains three forward stages:
@@ -59,7 +74,7 @@ gsprof aggregate --input matched.csv --output aggregate.csv
 gsprof catalog --repo-root PATH_TO_SURVEY_ARTIFACTS
 ```
 
-## Current paper evidence (v0.4.1)
+## Original figure evidence (introduced in v0.4.1)
 
 The [paper bundle](paper/README.md) contains the inputs and collection source
 for the current *From Splats to Silicon* manuscript. It is self-contained for
@@ -89,7 +104,7 @@ uses the pinned plotting packages and Calibri font (not redistributed).
 
 The old `gsprof demo --repo-root ...` and `validate_real_records.py` interfaces
 remain legacy external-tree adapters. Their historical five-backend input
-layout is not the current release reproduction command. Package version 0.4.1
+layout is not the current release reproduction command. Package version 0.5.0
 continues to use schema 3.0; see [field definitions](docs/ARCHITECTURE.md).
 
 Standalone diagnostic plots can be regenerated after the record rebuild:

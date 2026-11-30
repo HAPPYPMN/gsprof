@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Add CPU reconstruction of the full-SH3 ablation, per-pose latency and memory, 120 Hz frame budgets, photo-anchor gates, CompGS decoding, near-plane diagnostics, and matched-backend quality.
+- Publish the measurement records, GPU collectors and an Nsight Systems SQLite-to-kernel exporter. Keep the original v0.4.1 figure and NCU records and schema 3.0.
+
 ## 0.4.1
 
 - Bundle the exact reference scene/checkpoint loader and SSIM source, source hashes and original licenses, removing a non-public historical repository from GPU recollection instructions.

@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sqlite3
 import sys
 from pathlib import Path
 
+from . import __version__
+from .extended import analyze
+from .sh_replay import export_events
 from .aggregate import aggregate_file
 from .catalog import inspect_catalog, write_catalog_report
 from .normalize import NORMALIZERS, normalize_file
@@ -65,7 +69,18 @@ def command_demo(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="gsprof", description="3DGS workload profiling interchange and matched-runtime analysis")
+    parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
     sub = parser.add_subparsers(dest="command", required=True)
+
+    report = sub.add_parser("analyze", help="recompute trajectory budgets, SH3 replays and CompGS lifecycle tables")
+    report.add_argument("--input", type=Path, default=Path("paper/extended/records"), help="measurement bundle root")
+    report.add_argument("--output", type=Path, default=Path("build/extended"), help="output CSV directory")
+    report.add_argument("--backends", type=Path, help="optional matched six-backend per-view CSV (S3)")
+    report.add_argument("--hz", type=float, default=120, help="frame budget in Hz (paper: 120)")
+
+    nsys = sub.add_parser("nsys-events", help="export tagged SH3 kernels from one Nsight Systems SQLite capture")
+    nsys.add_argument("--input", type=Path, required=True)
+    nsys.add_argument("--output", type=Path, required=True)
 
     validate = sub.add_parser("validate", help="validate a canonical GSProf CSV")
     validate.add_argument("input", type=Path)
@@ -97,7 +112,16 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
     try:
-        if args.command == "validate":
+        if args.command == "analyze":
+            counts = analyze(args.input, args.output, args.hz, args.backends)
+            print(json.dumps({"output":str(args.output), "rows":counts}, indent=2))
+            code = 0
+        elif args.command == "nsys-events":
+            kernels = export_events(args.input)
+            write_csv(args.output, list(kernels[0]), kernels)
+            print(f"{len(kernels)} launches -> {args.output}")
+            code = 0
+        elif args.command == "validate":
             code = _report_validation(args.input, args.schema)
         elif args.command == "normalize":
             schema, rows = normalize_file(args.kind, args.input, args.output, args.timings_root, args.kernels)
@@ -120,7 +144,7 @@ def main(argv: list[str] | None = None) -> None:
             code = 0 if report["all_paths_exist"] else 2
         else:
             code = command_demo(args)
-    except (FileNotFoundError, KeyError, ValueError, RuntimeError) as exc:
+    except (OSError, KeyError, ValueError, RuntimeError, sqlite3.Error) as exc:
         print(f"gsprof: {exc}", file=sys.stderr)
         code = 2
     raise SystemExit(code)

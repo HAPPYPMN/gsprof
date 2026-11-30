@@ -1,0 +1,27 @@
+{
+  "paper": "CompGS",
+  "disk_bytes": 71607913,
+  "prune_opacity_under_1_over_255": false,
+  "n": 2588966,
+  "centers": {
+    "sh": [
+      4096,
+      45
+    ],
+    "dc": [
+      4096,
+      3
+    ],
+    "rot": [
+      32768,
+      4
+    ],
+    "scale": [
+      32768,
+      3
+    ]
+  },
+  "resident_decoded_bytes": 610995976,
+  "resident_indexed_bytes": 84550848,
+  "index_dtype": "torch.int32"
+}

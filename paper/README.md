@@ -7,6 +7,12 @@ inputs for every empirical figure (4, 6, 7, 8, 9). Figures 1, 2, 3 and 5 are
 conceptual diagrams, not measurements. No private survey checkout is needed
 for the commands below.
 
+## Tables 5–6 and Sections S3–S4
+
+Run `gsprof analyze` from the checkout root after installing the package.
+See the [extended measurements guide](extended/README.md) for the raw
+records, result files, calculation rules and collection instructions.
+
 ## Rebuild from records (no GPU or dataset download)
 
 From the repository root, using Python 3.9 or later (offline validation tested with Python 3.9.19):

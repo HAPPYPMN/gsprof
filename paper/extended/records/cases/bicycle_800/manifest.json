@@ -1,0 +1,33 @@
+{
+  "disk_bytes": 1520726124,
+  "resident": 6131954,
+  "device": "NVIDIA GeForce RTX 3090",
+  "torch": "2.6.0+cu118",
+  "cuda": "11.8",
+  "camera_anchors": [
+    0,
+    3,
+    6,
+    9,
+    12
+  ],
+  "args": {
+    "scene": "bicycle",
+    "width": 800,
+    "modes": "packed,dense,indexed,clip,clip_indexed",
+    "anchors": "0,3,6,9,12",
+    "steps": 24,
+    "sample": 12,
+    "warm": 12,
+    "reps": 3,
+    "seed": 467,
+    "counters": false
+  },
+  "photo_names": [
+    "_DSC8679",
+    "_DSC8703",
+    "_DSC8727",
+    "_DSC8752",
+    "_DSC8776"
+  ]
+}

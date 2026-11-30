@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- Pin the Linux CI runner to Ubuntu 24.04 for Python 3.9, 3.11 and 3.12. Exercise the installed analyzer from the checkout root.
+
 ## 0.5.0
 
 - Add CPU reconstruction of the full-SH3 ablation, per-pose latency and memory, 120 Hz frame budgets, photo-anchor gates, CompGS decoding, near-plane diagnostics, and matched-backend quality.

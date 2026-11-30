@@ -11,10 +11,10 @@ portable CSV contracts:
 
 The package uses only the Python standard library.
 
-## Quick start for the TVCG measurements (v0.5.0)
+## Quick start for the TVCG measurements (v0.5.1)
 
 ```bash
-git clone --branch v0.5.0 https://github.com/HAPPYPMN/gsprof.git
+git clone --branch v0.5.1 https://github.com/HAPPYPMN/gsprof.git
 cd gsprof
 python -m pip install -e .
 gsprof analyze
@@ -104,7 +104,7 @@ uses the pinned plotting packages and Calibri font (not redistributed).
 
 The old `gsprof demo --repo-root ...` and `validate_real_records.py` interfaces
 remain legacy external-tree adapters. Their historical five-backend input
-layout is not the current release reproduction command. Package version 0.5.0
+layout is not the current release reproduction command. Package version 0.5.1
 continues to use schema 3.0; see [field definitions](docs/ARCHITECTURE.md).
 
 Standalone diagnostic plots can be regenerated after the record rebuild:

@@ -1,9 +1,9 @@
-# GSProf：当前论文证据包 v0.5.0
+# GSProf：当前论文证据包 v0.5.1
 
 从干净目录运行以下命令即可在 CPU 上复算主稿表 5、表 6 以及附录中的分析。只需 Python 3.9 或更高版本。
 
 ```bash
-git clone --branch v0.5.0 https://github.com/HAPPYPMN/gsprof.git
+git clone --branch v0.5.1 https://github.com/HAPPYPMN/gsprof.git
 cd gsprof
 python -m pip install -e .
 gsprof analyze

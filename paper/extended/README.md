@@ -1,6 +1,6 @@
 # Reproduce the extended measurements
 
-From a checkout of GSProf v0.5.0, install the analyzer and run it from the repository root:
+From a checkout of GSProf v0.5.1, install the analyzer and run it from the repository root:
 
 ```bash
 python -m pip install -e .

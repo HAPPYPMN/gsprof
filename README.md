@@ -134,9 +134,8 @@ If you find this project useful in your research, please cite:
 
 ```bibtex
 @article{pei2026splats,
-  title   = {From Splats to Silicon: Rethinking Computational Efficiency of 3DGS},
-  author  = {Pei, Minnan and Dong, Qiwei and Zhou, Yihan and Li, Gang and Zhu, Yuchen and Zhao, Wenju and Long, Zhongtian and Wang, Siting and Wang, Peisong and Cheng, Jian},
+  title   = {From Splats to Silicon: A Workload-Centric Survey of Efficient 3D Gaussian Splatting},
+  author  = {Pei, Minnan and Dong, Qiwei and Zhou, Yihan and Li, Gang and Zhu, Yuchen and Zhao, Wenju and Long, Zhongtian and Wang, Siting and Zhu, Zeyu and Wang, Peisong and Cheng, Jian},
   journal = {arXiv preprint arXiv:2609.06157},
   year    = {2026}
 }
-```

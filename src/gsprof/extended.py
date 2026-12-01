@@ -105,7 +105,7 @@ def backend_quality(path):
     return result
 
 
-def analyze(source, output, hz=120, backends=None):
+def analyze(source, output, hz=120, backends=None, *, only=None):
     if not math.isfinite(hz) or hz <= 0:
         raise ValueError("frame rate must be finite and positive")
     tables = defaultdict(list)
@@ -194,6 +194,8 @@ def analyze(source, output, hz=120, backends=None):
         raise ValueError(
             f"no measurements under {source}; expected cases/, compgs/ or near_plane/"
         )
+    if only is not None:
+        tables = {name: data for name, data in tables.items() if name in only}
     for name, rows in tables.items():
         write_csv(output / (name + ".csv"), list(rows[0]), rows)
     return {name: len(rows) for name, rows in tables.items()}

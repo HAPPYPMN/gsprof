@@ -1,4 +1,6 @@
-# Reproduce the extended measurements
+# Original v0.5.1 measurement suite
+
+For the current paper tables, use the [matched suite](../matched/README.md).
 
 From a checkout of GSProf v0.5.1, install the analyzer and run it from the repository root:
 
@@ -12,7 +14,7 @@ Python 3.9+ suffices. The default reads the real RTX 3090 measurements under `pa
 | Paper result | Output under `build/extended` | How to read it |
 |---|---|---|
 | Table 5, SH3 layout ablation | `sh3_layouts.csv` | Per configuration: trajectory P95 and maximum total allocator peak, median per-call gather and shading times from replays, and SH-array share from separately timed Forward calls |
-| Table 6, frame budgets | `frame_budgets.csv` | Deadline misses out of 97 poses and passing photos out of five, by mode |
+| Original five-anchor frame budgets | `frame_budgets.csv` | Deadline misses out of 97 poses and passing photos out of five, by mode |
 | S4 trajectory distributions and memory | `trajectory.csv`, `parity.csv` | P50/P95/P99, median temporary increment (MiB), maximum total allocated (GiB), and full-route RGB parity |
 | S4 anchor timing and stages | `anchor_sh3.csv`, `kernel_replays.csv` | Three layouts at anchor zero and all five replays per layout. Each replay sums kernel times within each stage before aggregating over calls. SH gather is a subset of gather |
 | S4 CompGS lifecycle | `compgs.csv` | Disk, indexed GPU tensor and expanded tensor bytes in decimal MB, with separate decode-once and decode-per-frame timings |

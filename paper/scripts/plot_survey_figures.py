@@ -22,7 +22,6 @@ import numpy as np
 
 from figure_theme import (
     BLUE,
-    BLUE_SCALE,
     DARK,
     EDGE,
     GRID,
@@ -185,8 +184,8 @@ def plot_fig6_four_stage() -> None:
     rows = read_rows("fig6_four_stage_aggregate.csv")
     if {p: sum(r["panel"] == p for r in rows) for p in "abcd"} != {"a": 9, "b": 9, "c": 4, "d": 4}:
         raise ValueError("Fig. 6 four-stage panel identity drift")
-    fig, axes = plt.subplots(1, 4, figsize=(7.2, 1.81))
-    titles = {"a": "(a) Stored bytes", "b": "(b) Primitive count", "c": "(c) Active Gaussians", "d": "(d) Screen-space pairs"}
+    fig, axes = plt.subplots(1, 4, figsize=(7.2, 2.08))
+    titles = {"a": "(a) Stored bytes", "b": "(b) Gaussian count", "c": "(c) Active Gaussians", "d": "(d) Screen-space pairs"}
     xlabels = {
         "a": r"Compression ratio ($\times$)",
         "b": "Gaussian reduction (%)",
@@ -195,7 +194,16 @@ def plot_fig6_four_stage() -> None:
     }
     colors = {"a": BLUE, "b": TEAL, "c": PURPLE, "d": ORANGE}
     short = {"Compact3DGS":"C3DGS","LightGaussian":"Light","PUP+Vectree":"PUP+V","HAC++-low":"HAC-L","HAC++-high":"HAC-H","Flux-vs-no-densify":"Flux-D","Flux-vs-no-prune":"Flux-P","Mobile-neural-quant":"Mobile-NQ","Compact-Playroom":"C3DGS-P","Compact-Bonsai":"C3DGS-B","Speedy-Splat":"Speedy","Flux-prune":"Flux","Mobile-tau0.2":"Mobile-tau.2","Hier-tau2":"Hier-tau2","Hier-tau3":"Hier-tau3","AdRGS-AABB":"AdRGS","FlashGS-Pre":"FGS-Pre","FlashGS-Full":"FGS-Full"}
-    offsets = {("a","RMF"):(5,12),("a","Compact3DGS"):(-22,10),("a","LightGaussian"):(-14,17),("a","PUP+Vectree"):(4,7),("a","HAC++-low"):(8,-7),("a","HAC++-high"):(-30,-2),("a","Flux-vs-no-densify"):(4,-15),("a","Flux-vs-no-prune"):(5,10),("a","Mobile-neural-quant"):(7,11),("b","RMF"):(5,11),("b","Compact-Playroom"):(7,5),("b","Compact-Bonsai"):(-32,30),("b","PUP"):(4,10),("b","Speedy-Splat"):(4,-14),("b","HAC++-low"):(5,4),("b","HAC++-high"):(-29,5),("b","Flux-prune"):(5,20),("b","Mobile-tau0.2"):(5,7),("c","FLoD-543"):(4,6),("c","FLoD-432"):(4,-14),("c","Hier-tau2"):(4,7),("c","Hier-tau3"):(4,-14),("d","gsplat"):(4,6),("d","AdRGS-AABB"):(7,-15),("d","FlashGS-Pre"):(9,-10),("d","FlashGS-Full"):(7,8)}
+    offsets = {
+        ("a", "RMF"): (5, 12), ("a", "Compact3DGS"): (-28, 19), ("a", "LightGaussian"): (-14, 17),
+        ("a", "PUP+Vectree"): (4, 7), ("a", "HAC++-low"): (8, -13), ("a", "HAC++-high"): (-25, -10),
+        ("a", "Flux-vs-no-densify"): (4, -15), ("a", "Flux-vs-no-prune"): (5, 10), ("a", "Mobile-neural-quant"): (7, 11),
+        ("b", "RMF"): (5, 11), ("b", "Compact-Playroom"): (7, 8), ("b", "Compact-Bonsai"): (-20, 30),
+        ("b", "PUP"): (4, 10), ("b", "Speedy-Splat"): (4, -14), ("b", "HAC++-low"): (5, -12),
+        ("b", "HAC++-high"): (-8, -10), ("b", "Flux-prune"): (-14, 17), ("b", "Mobile-tau0.2"): (5, 7),
+        ("c", "FLoD-543"): (-3, -14), ("c", "FLoD-432"): (8, 7), ("c", "Hier-tau2"): (4, 7), ("c", "Hier-tau3"): (4, -14),
+        ("d", "gsplat"): (4, 6), ("d", "AdRGS-AABB"): (7, -15), ("d", "FlashGS-Pre"): (9, -10), ("d", "FlashGS-Full"): (7, 8),
+    }
     for ax, panel in zip(axes, "abcd"):
         for row in (r for r in rows if r["panel"] == panel):
             x, y = float(row["x"]), float(row["y"])
@@ -213,7 +221,10 @@ def plot_fig6_four_stage() -> None:
         finish_axes(ax)
         add_panel_caption(ax, titles[panel], y=-0.32, fontsize=9.4)
     axes[0].set_xscale("log"); axes[3].set_yscale("log", base=2)
-    axes[0].set_ylim(.50,6.25); axes[1].set_ylim(.50,7.35)
+    axes[0].set_ylim(.22, 6.25); axes[1].set_ylim(.18, 7.35)
+    axes[2].set_ylim(.67, 4.4)
+    axes[3].set_yticks([1, 2, 4, 8, 16], labels=["1", "2", "4", "8", "16"])
+    axes[3].set_ylim(.70, 18)
     fig.subplots_adjust(left=.058, right=.995, top=.98, bottom=.29, wspace=.48)
     save(fig, "fig_ch3_four_stage_workload")
     svg = OUT / "fig_ch3_four_stage_workload.svg"
@@ -270,6 +281,8 @@ def config_name(row: dict[str, str]) -> str:
 
 
 def plot_fig11() -> None:
+    from scipy.stats import spearmanr
+
     rows = read_rows("VIEW_LEVEL_COMBINED.csv")
     if len(rows) != 320:
         raise ValueError("Fig. 11 requires the frozen 320-view population")
@@ -281,7 +294,7 @@ def plot_fig11() -> None:
         ("n_pair", "sort_ms_median", r"$N_{\mathrm{pair}}$", "Sorting time (ms)", "N_pair vs sorting time", "(b) Pairs to sorting time"),
         ("n_eval", "raster_ms_median", r"$N_{\mathrm{eval}}$", "Raster time (ms)", "N_eval vs raster time", "(c) Evaluations to raster time"),
     ]
-    fig, axes = plt.subplots(1, 3, figsize=(7.45, 2.72))
+    fig, axes = plt.subplots(1, 3, figsize=(7.45, 2.90))
 
     def dense_log_label(value, _position):
         exponent = int(np.floor(np.log10(value)))
@@ -303,6 +316,13 @@ def plot_fig11() -> None:
                            edgecolor="none", rasterized=True)
         stat = stats[stat_key]
         xs = np.asarray([float(row[xkey]) for row in rows])
+        ys = np.asarray([float(row[ykey]) for row in rows])
+        log_x, log_y = np.log10(xs), np.log10(ys)
+        r_squared = np.corrcoef(log_x, log_y)[0, 1] ** 2
+        rho = spearmanr(xs, ys)[0]
+        if not np.isclose(rho, float(stat["spearman_rho"])):
+            raise ValueError(f"Frozen rank correlation disagrees with data for {stat_key}")
+        ax.set_title(rf"$R^2={r_squared:.4f},\ \rho={rho:.4f}$", fontsize=7.6, pad=4)
         xx = np.geomspace(xs.min(), xs.max(), 100)
         yy = 10 ** (float(stat["log10_intercept"]) + float(stat["log10_slope"]) * np.log10(xx))
         ax.plot(xx, yy, color=DARK, linewidth=0.9, linestyle="--")
@@ -314,6 +334,7 @@ def plot_fig11() -> None:
         ax.set_ylabel(ylabel)
         if panel_idx == 1:
             ax.yaxis.labelpad = 1.5
+            ax.tick_params(axis="x", labelsize=6.8)
         finish_axes(ax)
         add_panel_caption(ax, panel_title, y=-0.30)
     scene_handles = [Line2D([], [], marker="o", linestyle="none", color=color, label=scene)
@@ -324,7 +345,7 @@ def plot_fig11() -> None:
                ncol=4, frameon=False, columnspacing=1.15, handletextpad=0.3, fontsize=6.4)
     fig.legend(handles=config_handles, loc="upper center", bbox_to_anchor=(0.5, 0.925),
                ncol=5, frameon=False, columnspacing=0.9, handletextpad=0.3, fontsize=6.4)
-    fig.subplots_adjust(bottom=0.28, top=0.79, wspace=0.39)
+    fig.subplots_adjust(bottom=0.26, top=0.76, wspace=0.39)
     save(fig, "fig_ch6_unified_workload_characterization")
 
 
@@ -372,24 +393,39 @@ def plot_fig12() -> None:
 
 
 def plot_fig14() -> None:
+    from rebuild_evidence_coverage import joint_studies
+
+    ledger = read_rows("ch7_reporting_coverage.csv")
     metrics = read_rows("ch7_reporting_coverage_counts.csv")
     joints = read_rows("ch7_joint_evidence_coverage.csv")
     if len(metrics) != 8 or [row["joint_id"] for row in joints] != ["A", "B", "C", "D"]:
         raise ValueError("Section 7.1 coverage inputs must contain eight metrics and joint conditions A--D")
 
-    fig, (ax, joint_ax) = plt.subplots(1, 2, figsize=(7.16, 3.30), gridspec_kw={"width_ratios": [1.25, 1.0]})
+    fig = plt.figure(figsize=(7.45, 2.75))
+    ax = fig.add_axes([0.17, 0.26, 0.25, 0.61])
+    joint_ax = fig.add_axes([0.68, 0.26, 0.305, 0.61])
+
+    def stacked_bars(axis, reported, total):
+        y = np.arange(len(total))
+        axis.barh(y, reported, color=BLUE, height=0.64, label="Paper-reported")
+        axis.barh(y, total - reported, left=reported, color=TEAL, height=0.64, label="Survey-reproduced")
+        axis.barh(y, 100 - total, left=total, color=LIGHT_GRAY, height=0.64, label="Unavailable")
+        axis.set_xlim(0, 100)
+        axis.set_xticks([0, 25, 50, 75, 100])
+        finish_axes(axis)
+        axis.grid(False, axis="y")
+        axis.grid(True, axis="x", color=GRID, linewidth=0.55)
+        return y
+
     metric_rows = list(reversed(metrics))
-    y = np.arange(len(metric_rows))
-    reported = np.asarray([float(row["reported_percent_of_applicable"]) for row in metric_rows])
-    reproduced = np.asarray([float(row["reproduced_percent_of_applicable"]) for row in metric_rows])
-    unavailable = np.asarray([float(row["unavailable_percent_of_applicable"]) for row in metric_rows])
-    exact_available = np.asarray([float(row["available_percent"]) for row in metric_rows])
-    ax.barh(y, reported, color=BLUE, height=0.62, label="Paper-reported")
-    ax.barh(y, reproduced, left=reported, color=TEAL, height=0.62, label="Survey-reproduced")
-    ax.barh(y, unavailable, left=reported + reproduced, color=LIGHT_GRAY, height=0.62, label="Unavailable")
-    for yi, value in zip(y, exact_available):
-        ax.text(min(value + 1.5, 96.5), yi, f"{value:.1f}%", va="center",
-                ha="left" if value < 94 else "right", fontsize=6.4, color=DARK)
+    applicable = np.array([int(row["applicable_n"]) for row in metric_rows])
+    reported = 100 * np.array([int(row["reported_n"]) for row in metric_rows]) / applicable
+    total = 100 * np.array([int(row["available_n"]) for row in metric_rows]) / applicable
+    y = stacked_bars(ax, reported, total)
+    for yi, metric, den, value in zip(y, metric_rows, applicable, total):
+        ax.text(1.04, yi, f'{metric["available_n"]}/{den} ({value:.1f}%)',
+                transform=ax.get_yaxis_transform(), va="center", ha="left", fontsize=7.1, color=DARK)
+    ax.text(1.04, 1.015, "Available", transform=ax.transAxes, ha="left", va="bottom", fontsize=7.1, color=DARK)
     labels = {
         "quality": "Quality",
         "representation": "Representation size /\nGaussian count",
@@ -401,36 +437,36 @@ def plot_fig14() -> None:
         "training_state": "Training /\nonline updates",
     }
     ax.set_yticks(y, [labels[row["metric"]] for row in metric_rows])
-    ax.set_xlim(0, 100); ax.set_xlabel("Applicable-paper coverage (%)")
-    add_panel_caption(ax, "(a) Metric coverage", y=-0.32)
-    finish_axes(ax); ax.grid(True, axis="x", color=GRID, linewidth=0.55); ax.set_axisbelow(True)
+    ax.set_xlabel("Applicable studies (%)")
+    add_panel_caption(ax, "(a) Metric-specific coverage", y=-0.30)
 
     joint_rows = list(reversed(joints))
-    jy = np.arange(len(joint_rows))
-    values = np.asarray([float(row["available_percent"]) for row in joint_rows])
-    joint_ax.barh(jy, values, color=BLUE_SCALE, height=0.58)
-    for yi, value in zip(jy, values):
-        joint_ax.text(min(value + 1.7, 97), yi, f"{value:.1f}%", va="center",
-                      ha="left" if value < 94 else "right", fontsize=7.0, fontweight="bold", color=DARK)
+    joint_counts = []
+    for row in joint_rows:
+        applicable, available, original = joint_studies(ledger, row)
+        if ({r["ref_id"] for r in available} != set(row["available_ref_ids"].split(";"))
+                or {r["ref_id"] for r in applicable} != set(row["applicable_ref_ids"].split(";"))):
+            raise ValueError(f"Ledger and joint summary disagree for {row['joint_id']}")
+        joint_counts.append((len(original), len(available), len(applicable)))
+    original, available, denominators = np.array(joint_counts).T
+    if len(set(denominators)) != 1:
+        raise ValueError("Joint conditions must share a denominator")
+    reported = 100 * original / denominators
+    total = 100 * available / denominators
+    jy = stacked_bars(joint_ax, reported, total)
+    for yi, paper, combined in zip(jy, reported, total):
+        joint_ax.text(paper - 2, yi, f"{paper:.1f}%", va="center", ha="right",
+                      fontsize=8, fontweight="bold", color="white")
+        if combined > paper:
+            joint_ax.text(combined + 2, yi, f"{combined:.1f}%", va="center", ha="left",
+                          fontsize=8, fontweight="bold", color=DARK)
     joint_ax.set_yticks(jy, [f'{row["joint_id"]}. {row["label"]}' for row in joint_rows])
-    joint_ax.set_xlim(0, 100); joint_ax.set_xlabel("Applicable-paper co-reporting (%)")
-    add_panel_caption(joint_ax, "(b) Joint evidence prerequisites", y=-0.32)
-    finish_axes(joint_ax); joint_ax.grid(True, axis="x", color=GRID, linewidth=0.55); joint_ax.set_axisbelow(True)
+    joint_ax.set_xlabel("Paper-reported and total available (%)")
+    add_panel_caption(joint_ax, f"(b) Joint coverage (N = {denominators[0]})", y=-0.30)
 
     handles, labels_legend = ax.get_legend_handles_labels()
-    fig.tight_layout(rect=(0, 0.16, 1, 0.97), w_pad=1.6)
-    ax.legend(
-        handles,
-        labels_legend,
-        loc="lower left",
-        bbox_to_anchor=(0.0, 1.025),
-        ncol=3,
-        frameon=False,
-        borderaxespad=0.0,
-        columnspacing=0.7,
-        handlelength=1.7,
-        handletextpad=0.35,
-    )
+    fig.legend(handles, labels_legend, loc="upper center", bbox_to_anchor=(0.50, 1.02),
+               ncol=3, frameon=False, columnspacing=1.8, handlelength=1.7, handletextpad=0.4)
     save(fig, "fig_ch7_reporting_coverage", png=True)
 
 

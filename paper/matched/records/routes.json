@@ -1,0 +1,458 @@
+[
+  {
+    "scene": "bicycle",
+    "width": "1920",
+    "path": "0",
+    "photo_indices": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "photographs": [
+      "_DSC8679",
+      "_DSC8703",
+      "_DSC8727",
+      "_DSC8752",
+      "_DSC8776"
+    ]
+  },
+  {
+    "scene": "bicycle",
+    "width": "800",
+    "path": "0",
+    "photo_indices": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "photographs": [
+      "_DSC8679",
+      "_DSC8703",
+      "_DSC8727",
+      "_DSC8752",
+      "_DSC8776"
+    ]
+  },
+  {
+    "scene": "bonsai",
+    "width": "1920",
+    "path": "0",
+    "photo_indices": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "photographs": [
+      "DSCF5565",
+      "DSCF5589",
+      "DSCF5613",
+      "DSCF5637",
+      "DSCF5661"
+    ]
+  },
+  {
+    "scene": "bonsai",
+    "width": "800",
+    "path": "0",
+    "photo_indices": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "photographs": [
+      "DSCF5565",
+      "DSCF5589",
+      "DSCF5613",
+      "DSCF5637",
+      "DSCF5661"
+    ]
+  },
+  {
+    "scene": "drjohnson",
+    "width": "1920",
+    "path": "0",
+    "photo_indices": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "photographs": [
+      "IMG_6292",
+      "IMG_6322",
+      "IMG_6349",
+      "IMG_6374",
+      "IMG_6401"
+    ]
+  },
+  {
+    "scene": "drjohnson",
+    "width": "800",
+    "path": "0",
+    "photo_indices": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "photographs": [
+      "IMG_6292",
+      "IMG_6322",
+      "IMG_6349",
+      "IMG_6374",
+      "IMG_6401"
+    ]
+  },
+  {
+    "scene": "truck",
+    "width": "1920",
+    "path": "0",
+    "photo_indices": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "photographs": [
+      "000001",
+      "000025",
+      "000049",
+      "000073",
+      "000097"
+    ]
+  },
+  {
+    "scene": "truck",
+    "width": "800",
+    "path": "0",
+    "photo_indices": [
+      0,
+      3,
+      6,
+      9,
+      12
+    ],
+    "photographs": [
+      "000001",
+      "000025",
+      "000049",
+      "000073",
+      "000097"
+    ]
+  },
+  {
+    "scene": "bicycle",
+    "width": "1920",
+    "path": "1",
+    "photo_indices": [
+      13,
+      14,
+      15,
+      17,
+      18
+    ],
+    "photographs": [
+      "_DSC8784",
+      "_DSC8792",
+      "_DSC8800",
+      "_DSC8816",
+      "_DSC8824"
+    ]
+  },
+  {
+    "scene": "bicycle",
+    "width": "800",
+    "path": "1",
+    "photo_indices": [
+      13,
+      14,
+      15,
+      17,
+      18
+    ],
+    "photographs": [
+      "_DSC8784",
+      "_DSC8792",
+      "_DSC8800",
+      "_DSC8816",
+      "_DSC8824"
+    ]
+  },
+  {
+    "scene": "bonsai",
+    "width": "1920",
+    "path": "1",
+    "photo_indices": [
+      13,
+      16,
+      19,
+      21,
+      24
+    ],
+    "photographs": [
+      "DSCF5669",
+      "DSCF5693",
+      "DSCF5717",
+      "DSCF5733",
+      "DSCF5757"
+    ]
+  },
+  {
+    "scene": "bonsai",
+    "width": "800",
+    "path": "1",
+    "photo_indices": [
+      13,
+      16,
+      19,
+      21,
+      24
+    ],
+    "photographs": [
+      "DSCF5669",
+      "DSCF5693",
+      "DSCF5717",
+      "DSCF5733",
+      "DSCF5757"
+    ]
+  },
+  {
+    "scene": "drjohnson",
+    "width": "1920",
+    "path": "1",
+    "photo_indices": [
+      13,
+      15,
+      17,
+      20,
+      22
+    ],
+    "photographs": [
+      "IMG_6410",
+      "IMG_6434",
+      "IMG_6450",
+      "IMG_6483",
+      "IMG_6500"
+    ]
+  },
+  {
+    "scene": "drjohnson",
+    "width": "800",
+    "path": "1",
+    "photo_indices": [
+      13,
+      15,
+      17,
+      20,
+      22
+    ],
+    "photographs": [
+      "IMG_6410",
+      "IMG_6434",
+      "IMG_6450",
+      "IMG_6483",
+      "IMG_6500"
+    ]
+  },
+  {
+    "scene": "truck",
+    "width": "1920",
+    "path": "1",
+    "photo_indices": [
+      13,
+      15,
+      17,
+      19,
+      21
+    ],
+    "photographs": [
+      "000105",
+      "000121",
+      "000137",
+      "000153",
+      "000169"
+    ]
+  },
+  {
+    "scene": "truck",
+    "width": "800",
+    "path": "1",
+    "photo_indices": [
+      13,
+      15,
+      17,
+      19,
+      21
+    ],
+    "photographs": [
+      "000105",
+      "000121",
+      "000137",
+      "000153",
+      "000169"
+    ]
+  },
+  {
+    "scene": "bicycle",
+    "width": "1920",
+    "path": "2",
+    "photo_indices": [
+      19,
+      20,
+      21,
+      23,
+      24
+    ],
+    "photographs": [
+      "_DSC8832",
+      "_DSC8840",
+      "_DSC8848",
+      "_DSC8864",
+      "_DSC8872"
+    ]
+  },
+  {
+    "scene": "bicycle",
+    "width": "800",
+    "path": "2",
+    "photo_indices": [
+      19,
+      20,
+      21,
+      23,
+      24
+    ],
+    "photographs": [
+      "_DSC8832",
+      "_DSC8840",
+      "_DSC8848",
+      "_DSC8864",
+      "_DSC8872"
+    ]
+  },
+  {
+    "scene": "bonsai",
+    "width": "1920",
+    "path": "2",
+    "photo_indices": [
+      25,
+      28,
+      31,
+      33,
+      36
+    ],
+    "photographs": [
+      "DSCF5765",
+      "DSCF5789",
+      "DSCF5813",
+      "DSCF5829",
+      "DSCF5853"
+    ]
+  },
+  {
+    "scene": "bonsai",
+    "width": "800",
+    "path": "2",
+    "photo_indices": [
+      25,
+      28,
+      31,
+      33,
+      36
+    ],
+    "photographs": [
+      "DSCF5765",
+      "DSCF5789",
+      "DSCF5813",
+      "DSCF5829",
+      "DSCF5853"
+    ]
+  },
+  {
+    "scene": "drjohnson",
+    "width": "1920",
+    "path": "2",
+    "photo_indices": [
+      23,
+      25,
+      27,
+      30,
+      32
+    ],
+    "photographs": [
+      "IMG_6508",
+      "IMG_6525",
+      "IMG_6543",
+      "IMG_6569",
+      "IMG_6589"
+    ]
+  },
+  {
+    "scene": "drjohnson",
+    "width": "800",
+    "path": "2",
+    "photo_indices": [
+      23,
+      25,
+      27,
+      30,
+      32
+    ],
+    "photographs": [
+      "IMG_6508",
+      "IMG_6525",
+      "IMG_6543",
+      "IMG_6569",
+      "IMG_6589"
+    ]
+  },
+  {
+    "scene": "truck",
+    "width": "1920",
+    "path": "2",
+    "photo_indices": [
+      22,
+      24,
+      26,
+      29,
+      31
+    ],
+    "photographs": [
+      "000177",
+      "000193",
+      "000209",
+      "000233",
+      "000249"
+    ]
+  },
+  {
+    "scene": "truck",
+    "width": "800",
+    "path": "2",
+    "photo_indices": [
+      22,
+      24,
+      26,
+      29,
+      31
+    ],
+    "photographs": [
+      "000177",
+      "000193",
+      "000209",
+      "000233",
+      "000249"
+    ]
+  }
+]

@@ -72,6 +72,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
     sub = parser.add_subparsers(dest="command", required=True)
 
+    paper = sub.add_parser("paper", help="rebuild the current manuscript tables on a CPU")
+    paper.add_argument("--input", type=Path, default=Path("paper"), help="paper bundle root")
+    paper.add_argument("--output", type=Path, default=Path("build/matched"), help="results directory")
+
     report = sub.add_parser("analyze", help="recompute trajectory budgets, SH3 replays and CompGS lifecycle tables")
     report.add_argument("--input", type=Path, default=Path("paper/extended/records"), help="measurement bundle root")
     report.add_argument("--output", type=Path, default=Path("build/extended"), help="output CSV directory")
@@ -112,7 +116,12 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
     try:
-        if args.command == "analyze":
+        if args.command == "paper":
+            from .paper import rebuild
+            counts = rebuild(args.input, args.output)
+            print(json.dumps({"output": str(args.output), "rows": counts}, indent=2))
+            code = 0
+        elif args.command == "analyze":
             counts = analyze(args.input, args.output, args.hz, args.backends)
             print(json.dumps({"output":str(args.output), "rows":counts}, indent=2))
             code = 0

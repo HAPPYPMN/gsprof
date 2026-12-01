@@ -1,16 +1,15 @@
-# GSProf：当前论文证据包 v0.5.1
+# GSProf 论文复现分支
 
-从干净目录运行以下命令即可在 CPU 上复算主稿表 5、表 6 以及附录中的分析。只需 Python 3.9 或更高版本。
+从仓库根目录运行，Python 3.9 或更高版本即可在 CPU 上重建论文表格。
 
 ```bash
-git clone --branch v0.5.1 https://github.com/HAPPYPMN/gsprof.git
+git clone --branch paper --single-branch https://github.com/HAPPYPMN/gsprof.git
 cd gsprof
 python -m pip install -e .
-gsprof analyze
+gsprof paper
 ```
 
-结果位于 `build/extended`。先看 `sh3_layouts.csv`（SH3 材料化对照）和 `frame_budgets.csv`（逐轨迹超时与照片质量）。同一命令还会输出内存峰值、逐次内核回放、CompGS 解码、近裁剪面和六后端的质量检查。[输出与指标口径](paper/extended/README.md) · [GPU 复采步骤](paper/extended/COLLECT.md)
-
+结果在 `build/matched/`。主表 5 对应 `sh3_layouts.csv`，五锚点 SH 时间与物理流量对应 `sh_ranges.csv`，五模式轨迹对应 `five_mode_routes.csv`。[数据、表格和复采说明](paper/matched/README.md)
 
 当前稿件的离线复现入口为 [paper/README.md](paper/README.md)。输入记录、采集源码、后端 commit、计数器插桩位置和五幅实证图的生成命令均已随版本打包，不再依赖私有 survey artifact tree。
 

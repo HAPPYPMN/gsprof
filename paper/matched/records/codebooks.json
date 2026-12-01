@@ -1,0 +1,30 @@
+[
+  {
+    "codebook": "32k",
+    "width": "1920",
+    "disk_bytes": 71607913,
+    "resident_decoded_bytes": 610995976,
+    "resident_indexed_bytes": 84550848
+  },
+  {
+    "codebook": "32k",
+    "width": "800",
+    "disk_bytes": 71607913,
+    "resident_decoded_bytes": 610995976,
+    "resident_indexed_bytes": 84550848
+  },
+  {
+    "codebook": "4k",
+    "width": "1920",
+    "disk_bytes": 70116969,
+    "resident_decoded_bytes": 610995976,
+    "resident_indexed_bytes": 83059904
+  },
+  {
+    "codebook": "4k",
+    "width": "800",
+    "disk_bytes": 70116969,
+    "resident_decoded_bytes": 610995976,
+    "resident_indexed_bytes": 83059904
+  }
+]

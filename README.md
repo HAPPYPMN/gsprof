@@ -11,20 +11,18 @@ portable CSV contracts:
 
 The package uses only the Python standard library.
 
-## Quick start for the TVCG measurements (v0.5.1)
+## Reproduce the TVCG paper
+
+From a clean checkout, use Python 3.9 or newer. The table analysis uses only the standard library and runs on CPU.
 
 ```bash
-git clone --branch v0.5.1 https://github.com/HAPPYPMN/gsprof.git
+git clone --branch paper --single-branch https://github.com/HAPPYPMN/gsprof.git
 cd gsprof
 python -m pip install -e .
-gsprof analyze
+gsprof paper
 ```
 
-The command runs on CPU with the Python standard library and writes
-`build/extended/sh3_layouts.csv` (Table 5), `frame_budgets.csv` (Table 6)
-and the supplement's trajectory, replay, codec, quality and near-plane
-analyses. Start with the [output guide](paper/extended/README.md).
-For a new GPU measurement, follow [collect one case](paper/extended/COLLECT.md).
+Results appear under `build/matched/`. Start with `sh3_layouts.csv` for main Table 5, `sh_ranges.csv` for timing and physical DRAM, and `five_mode_routes.csv` for 120 Hz budgets. The [paper guide](paper/matched/README.md) maps the remaining outputs to the supplement and includes a GPU collection example. The [original layout-suite guide](paper/extended/README.md) documents the earlier `gsprof analyze` interface.
 
 ## Workload and stage model
 

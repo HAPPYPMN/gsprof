@@ -64,12 +64,12 @@ remain visible, so users can separately count paper-only reporting.
 | Power/energy | 17/20 | 85.0% |
 | Training/online state | 31/40 | 77.5% |
 
-| Joint predicate | Available/applicable | Percent |
-|---|---:|---:|
-| A: Quality + E2E | 58/59 | 98.3% |
-| B: A + Workload | 41/59 | 69.5% |
-| C: B + Stage | 32/59 | 54.2% |
-| D: B + Memory/traffic | 34/59 | 57.6% |
+| Joint predicate (N = 59) | Paper-reported | Added by survey | Total available |
+|---|---:|---:|---:|
+| A. Quality + E2E | 58 (98.3%) | 0 | 58 (98.3%) |
+| B. A + workload | 38 (64.4%) | 3 | 41 (69.5%) |
+| C. B + stage | 30 (50.8%) | 2 | 32 (54.2%) |
+| D. B + memory/traffic | 29 (49.2%) | 5 | 34 (57.6%) |
 
 The [joint CSV](data/ch7_joint_evidence_coverage.csv) lists both numerator and
 denominator paper IDs. Thus 98.4%/98.3% and 69.4%/69.5% are different predicates,
@@ -83,6 +83,3 @@ Verify all statuses and counts without changing files:
 python paper/scripts/rebuild_evidence_coverage.py --check
 python scripts/rebuild_paper_records.py --output-dir build/records
 ```
-
-This release publishes the audit materials; it does not change Figure 9,
-its layout, its values, or the paper's coverage prose.

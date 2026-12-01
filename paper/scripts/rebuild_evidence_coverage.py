@@ -21,6 +21,15 @@ def read(name):
         return list(csv.DictReader(f))
 
 
+def joint_studies(ledger, joint):
+    """A paper is original-only when every required field is paper-reported."""
+    keys = [k + '_status' for k in joint['required_metrics'].split('+')]
+    applicable = [r for r in ledger if all(r[k] != 'N/A' for k in keys)]
+    available = [r for r in applicable if all(r[k] in AVAILABLE for k in keys)]
+    reported = [r for r in available if all(r[k] == 'Reported' for k in keys)]
+    return applicable, available, reported
+
+
 def aggregate(ledger, metrics, joints):
     assert len({r['ref_id'] for r in ledger}) == len(ledger), 'Duplicate paper'
     for metric in metrics:
@@ -42,9 +51,7 @@ def aggregate(ledger, metrics, joints):
                       reproduced_percent_of_applicable=round(100*reproduced/applicable, 1),
                       unavailable_percent_of_applicable=round(100*unavailable/applicable, 1))
     for joint in joints:
-        keys = [k + '_status' for k in joint['required_metrics'].split('+')]
-        applicable = [r for r in ledger if all(r[k] != 'N/A' for k in keys)]
-        available = [r for r in applicable if all(r[k] in AVAILABLE for k in keys)]
+        applicable, available, _ = joint_studies(ledger, joint)
         joint.update(available_n=len(available), applicable_n=len(applicable),
                      available_percent=round(100*len(available)/len(applicable), 1),
                      available_ref_ids=';'.join(r['ref_id'] for r in available),

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gsprof"
-version = "0.5.1"
+version = "0.5.1+paper.1"
 description = "Workload profiling interchange and matched-runtime analysis for 3D Gaussian Splatting"
 readme = "README.md"
 requires-python = ">=3.9"
